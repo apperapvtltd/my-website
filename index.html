@@ -524,6 +524,15 @@ nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop
 .p4-step.on .p4-name{color:var(--emerald-dim)}
 .p4-text{margin-top:5px;font-size:16px;line-height:1.5;color:var(--muted);text-wrap:balance}
 .p4-cta{text-align:center;margin-top:38px}
+/* laptops and desktops: as wide and as tall as the apps box above it (same --u) */
+@media(min-width:861px) and (pointer:fine){
+  .p4{--u:clamp(3.9px,min(calc((100vh - var(--ann-h) - var(--nav-h)) / 100),.53vw),7.8px);max-width:none;min-height:calc(var(--u)*84.6);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--u)*4) calc(var(--u)*4);border-radius:28px}
+  .p4-row{--pic:min(calc(var(--u)*44),17.2vw,296px)}
+  .p4-pic{border-radius:calc(var(--pic)*.125)}
+  .p4-name{margin-top:calc(var(--u)*3.4);font-size:clamp(17px,calc(var(--u)*4),27px)}
+  .p4-text{margin-top:calc(var(--u)*.7);font-size:clamp(15px,calc(var(--u)*3),20px);line-height:1.45}
+  .p4-cta{margin-top:calc(var(--u)*5.6)}
+}
 .p4-pic .a{transform-box:fill-box;transform-origin:center}
 .p4-pic .from-left{transform-origin:left center}
 .p4-pic .from-bottom{transform-origin:center bottom}
