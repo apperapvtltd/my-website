@@ -74,6 +74,7 @@
   --blue:#1D4ED8; --blue-dim:#1E40AF; --blue-soft:#EEF2FF; --blue-line:#C7D2FE;
   --muted:#4B5563; --container:1600px; --gutter:48px;
   --ink:#0D0D14; --ink-80:rgba(13,13,20,0.8); --ink-70:rgba(13,13,20,0.7); --ink-50:rgba(13,13,20,0.5);
+  --ann-h:46px; --nav-h:89px; /* measured in JS */
   --white:#FFFFFF; --off:#F7F8FC; --border:#E2E8F0;
   --job:#0D0D14; --job-dim:#2B2B38; --job-soft:#F2F3F6;
   --emerald:#059669; --emerald-dim:#047857; --emerald-soft:#ECFDF5;
@@ -85,7 +86,7 @@
 
 /* ── RESET ───────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:104px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--ann-h) + 104px)}
 body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--white);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
 a,button,input,select,textarea,summary{touch-action:manipulation}
@@ -127,14 +128,15 @@ ul{list-style:none}
 
 /* ── ANNOUNCEMENT BAR ────────────────────────────────── */
 /* Three messages take turns; the bar takes the colour of the one showing */
-.announce{--ann:var(--blue);position:relative;background:var(--ann);color:#fff;z-index:101;overflow:hidden;transition:background-color .5s ease}
+.announce{--ann:var(--blue);position:sticky;top:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--ann);color:#fff;z-index:101;overflow:hidden;transition:background-color .5s ease}
 .announce[data-slide="1"]{--ann:#047857}
 .announce[data-slide="2"]{--ann:var(--ink)}
 .announce[hidden]{display:none}
 .announce-inner{max-width:var(--container);margin:0 auto;padding:0 150px;display:grid;align-items:center;justify-items:center;text-align:center}
-.announce-link{grid-area:1/1;padding:12px 0;opacity:0;visibility:hidden;transform:translateX(70px);transition:opacity .35s ease,transform .5s cubic-bezier(.16,.84,.44,1),visibility 0s linear .5s}
-.announce-link.is-past{transform:translateX(-70px)}
-.announce-link.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease .1s,transform .5s cubic-bezier(.16,.84,.44,1),visibility 0s}
+.announce-link{grid-area:1/1;padding:12px 0;opacity:0;visibility:hidden;transform:translateX(var(--x,70px));transition:opacity .33s ease,transform .47s cubic-bezier(.16,.84,.44,1),visibility 0s linear .47s;-webkit-user-drag:none}
+.announce-link.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .33s ease .08s,transform .47s cubic-bezier(.16,.84,.44,1),visibility 0s}
+.announce.is-drag{cursor:grabbing}
+.announce.is-drag .announce-link.is-on{transition:none;pointer-events:none}
 .announce-dots{position:absolute;right:62px;top:50%;transform:translateY(-50%);display:flex}
 .announce-dot{width:24px;height:24px;padding:0;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
 .announce-dot::before{content:'';width:7px;height:7px;border-radius:50%;background:#fff;opacity:.5;transition:opacity .2s,transform .2s}
@@ -153,7 +155,7 @@ ul{list-style:none}
 .announce-close:hover{background:rgba(255,255,255,.15)}
 
 /* ── NAV ─────────────────────────────────────────────── */
-header{position:sticky;top:0;z-index:100}
+header{position:sticky;top:var(--ann-h);z-index:100}
 nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .nav-inner{max-width:var(--container);margin:0 auto;padding:0 var(--gutter);height:88px;display:flex;align-items:center;gap:40px}
 .nav-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
@@ -575,7 +577,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
 .footer-bottom a:hover{color:#fff}
 
 /* ── SCROLL PROGRESS ─────────────────────────────────── */
-.scroll-prog{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:var(--blue);z-index:300;will-change:transform}
+.scroll-prog{position:fixed;top:calc(var(--ann-h) + var(--nav-h) - 2px);left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:var(--blue);z-index:120;will-change:transform}
 
 /* ── QUICK START WIDGET ──────────────────────────────── */
 .qs-widget{position:fixed;bottom:22px;right:22px;z-index:250;display:flex;flex-direction:column;align-items:flex-end;gap:14px;pointer-events:none}
@@ -870,7 +872,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
   <div class="announce-inner">
     <a class="announce-link is-on" href="#training">
       <svg class="announce-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
-      <span class="announce-long"><b>Learn business tools:</b> CRM, accounting, HRMS and more. Hands-on practice, no coding needed</span><span class="announce-short"><b>Learn business tools:</b> CRM, accounting, HRMS. No coding needed</span>
+      <span class="announce-long"><b>Learn business tools:</b> CRM, accounting, HRMS and more. Hands-on practice, no coding needed</span><span class="announce-short"><b>Learn business tools:</b> CRM, accounting, HRMS. No coding</span>
       <span class="announce-sep" aria-hidden="true">&middot;</span>
       <span class="announce-more"><span>See the training</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
     </a>
@@ -1627,31 +1629,49 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const bar = document.getElementById('announce');
   const x = document.getElementById('announceClose');
   if(!bar || !x) return;
+  // The bar and the nav stay fixed on top; keep their real heights in CSS so they
+  // stack exactly, whatever the screen size or text wrapping
+  const nav = document.querySelector('header');
+  function measure(){
+    const r = document.documentElement.style;
+    r.setProperty('--ann-h', (bar.hidden ? 0 : bar.offsetHeight) + 'px');
+    r.setProperty('--nav-h', nav.offsetHeight + 'px');
+  }
   try { if(sessionStorage.getItem('appera-announce') === 'off') bar.hidden = true; } catch(err){}
+  measure();
+  if('ResizeObserver' in window){ const ro = new ResizeObserver(measure); ro.observe(bar); ro.observe(nav); }
+  else window.addEventListener('resize', measure);
   x.addEventListener('click', () => {
     bar.hidden = true;
+    measure();
     clearTimeout(timer);
     try { sessionStorage.setItem('appera-announce', 'off'); } catch(err){}
   });
 
   // Rotate the messages; hold while someone is pointing at, touching or tabbing through the bar
-  const SHOW_MS = 4000;
+  const SHOW_MS = 3800;
   const slides = Array.from(bar.querySelectorAll('.announce-link'));
   const dots = Array.from(bar.querySelectorAll('.announce-dot'));
   let now = 0, timer = null, held = false;
-  function show(n){
-    const prev = now;
-    now = (n + slides.length) % slides.length;
-    slides.forEach((el, i) => {
-      el.classList.toggle('is-on', i === now);
-      el.classList.toggle('is-past', i === prev && i !== now);
-    });
+  // dir 1 = next (moves left), -1 = previous (moves right)
+  function show(n, dir){
+    const prev = slides[now], to = (n + slides.length) % slides.length;
+    if(to === now) return;
+    const el = slides[to];
+    el.style.transition = 'none';
+    el.style.setProperty('--x', dir * 70 + 'px');
+    void el.offsetWidth;
+    el.style.transition = '';
+    prev.style.setProperty('--x', dir * -70 + 'px');
+    now = to;
+    prev.classList.remove('is-on');
+    el.classList.add('is-on');
     dots.forEach((d, i) => d.setAttribute('aria-pressed', i === now ? 'true' : 'false'));
     bar.setAttribute('data-slide', now);
   }
   function queue(){
     clearTimeout(timer);
-    if(!bar.hidden && !held && !document.hidden) timer = setTimeout(() => { show(now + 1); queue(); }, SHOW_MS);
+    if(!bar.hidden && !held && !document.hidden) timer = setTimeout(() => { show(now + 1, 1); queue(); }, SHOW_MS);
   }
   function hold(on){ held = on; queue(); }
   bar.addEventListener('pointerenter', () => hold(true));
@@ -1659,7 +1679,48 @@ document.getElementById('year').textContent = new Date().getFullYear();
   bar.addEventListener('focusin', e => { if(e.target.matches(':focus-visible')) hold(true); });
   bar.addEventListener('focusout', () => hold(false));
   document.addEventListener('visibilitychange', queue);
-  dots.forEach((d, i) => d.addEventListener('click', () => { show(i); queue(); }));
+
+  // Swipe (or drag with a mouse): the message follows the finger, then the next or
+  // previous one slides in. Up and down still scrolls the page as normal.
+  let drag = null, swiped = false;
+  bar.addEventListener('pointerdown', e => {
+    if(e.button || e.target.closest('button')) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, on: false };
+    swiped = false;
+  });
+  bar.addEventListener('pointermove', e => {
+    if(!drag || e.pointerId !== drag.id) return;
+    drag.dx = e.clientX - drag.x;
+    if(!drag.on){
+      if(Math.abs(drag.dx) < 8 || Math.abs(drag.dx) < Math.abs(e.clientY - drag.y)) return;
+      drag.on = true;
+      hold(true);
+      bar.classList.add('is-drag');
+      try { bar.setPointerCapture(e.pointerId); } catch(err){}
+    }
+    slides[now].style.transform = 'translateX(' + drag.dx + 'px)';
+    slides[now].style.opacity = Math.max(.25, 1 - Math.abs(drag.dx) / 260);
+  });
+  function drop(e){
+    if(!drag || e.pointerId !== drag.id) return;
+    const d = drag, el = slides[now];
+    drag = null;
+    if(!d.on) return;
+    swiped = true;
+    setTimeout(() => { swiped = false; }, 60);
+    bar.classList.remove('is-drag');
+    void el.offsetWidth;
+    el.style.transform = el.style.opacity = '';
+    if(e.type === 'pointerup' && Math.abs(d.dx) > 36) show(now + (d.dx < 0 ? 1 : -1), d.dx < 0 ? 1 : -1);
+    hold(e.pointerType === 'mouse' && bar.matches(':hover'));
+  }
+  bar.addEventListener('pointerup', drop);
+  bar.addEventListener('pointercancel', drop);
+  // A swipe must not also count as a tap on the link
+  bar.addEventListener('click', e => { if(swiped){ e.preventDefault(); e.stopPropagation(); } }, true);
+  bar.addEventListener('dragstart', e => e.preventDefault());
+
+  dots.forEach((d, i) => d.addEventListener('click', () => { show(i, i > now ? 1 : -1); queue(); }));
   queue();
 })();
 
@@ -1748,8 +1809,8 @@ function revealNow(root){
 // The sticky nav overlaps the top of each section, so plain #anchor jumps
 // land under the header. This measures the nav and scrolls to the right spot.
 function navHeight(){
-  const n = document.querySelector('nav');
-  return n ? n.getBoundingClientRect().height + 16 : 94;
+  const n = document.querySelector('nav'), bar = document.getElementById('announce');
+  return (n ? n.getBoundingClientRect().height + 16 : 94) + (bar ? bar.offsetHeight : 0);
 }
 function goToSection(target){
   if(!target) return;
