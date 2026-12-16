@@ -396,16 +396,24 @@ nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop
 .rest-stage.glide{transition:top .42s cubic-bezier(.2,.75,.25,1)}
 #training:has(.rest.on){padding-bottom:0}
 #training:has(.rest.on) .zoom{margin-bottom:0}
-/* short laptop screens: a little tighter, so the whole box is seen at once */
-@media(min-width:861px) and (max-height:860px){
-  .rest.on .duo-box{padding:22px 30px 24px}.rest.on .duo-text{margin:2px 0 14px}.rest.on .duo-cta{margin-top:16px}
-}
-@media(min-width:861px) and (max-height:730px){
-  .rest.on .rest-stage{padding:10px 0}
-  .rest.on .duo-box{padding:14px 24px 16px}.rest.on .duo-title{font-size:22px}.rest.on .duo-text{font-size:15px;margin:0 0 10px}
-  .rest.on .app-cards{row-gap:7px}.rest.on .app-card{padding:6px 10px}.rest.on .app-scene{width:74px}
-  .rest.on .hub{padding:26px 12px 14px;gap:12px}.rest.on .hub-tile{width:64px;height:64px}.rest.on .hub-shop{width:38px;height:38px}
-  .rest.on .duo-cta{margin-top:12px}.rest.on .duo-cta .btn{padding-top:10px;padding-bottom:10px}
+/* laptops and desktops: the box grows to fill the screen. --u is 1% of the room below the menu */
+@media(min-width:861px){
+  .rest.on{--u:clamp(3.9px,min(calc((100vh - var(--ann-h) - var(--nav-h)) / 100),.53vw),7.8px)}
+  .rest.on .rest-stage{padding:calc(var(--u)*1.8) 0}
+  .rest.on .duo-box{padding:calc(var(--u)*3.4) calc(var(--u)*5) calc(var(--u)*3.8);border-radius:28px}
+  .rest.on .duo-title{font-size:clamp(20px,calc(var(--u)*5.2),37px)}
+  .rest.on .duo-text{font-size:clamp(14px,calc(var(--u)*3.1),21px);line-height:1.4;margin:calc(var(--u)*.4) 0 calc(var(--u)*2.2)}
+  .rest.on .app-cards{grid-template-columns:minmax(0,1fr) clamp(34px,6vw,96px) calc(var(--u)*40) clamp(34px,6vw,96px) minmax(0,1fr);row-gap:calc(var(--u)*1.7)}
+  .rest.on .app-card{padding:calc(var(--u)*1.6) calc(var(--u)*2);gap:calc(var(--u)*2.6);border-radius:calc(var(--u)*3)}
+  .rest.on .app-scene{width:calc(var(--u)*18.8)}
+  .rest.on .app-title{font-size:clamp(15px,min(calc(var(--u)*3.7),1.36vw),24px);line-height:1.3}
+  .rest.on .app-sub{font-size:clamp(12.5px,min(calc(var(--u)*2.9),1.06vw),18px);line-height:1.4}
+  .rest.on .hub{padding:calc(var(--u)*7) 12px calc(var(--u)*4.6);gap:calc(var(--u)*3.7)}
+  .rest.on .hub-tile{width:calc(var(--u)*15);height:calc(var(--u)*15);border-radius:calc(var(--u)*3.6)}
+  .rest.on .hub-shop{width:calc(var(--u)*8.8);height:calc(var(--u)*8.8)}
+  .rest.on .hub b{font-size:max(16px,calc(var(--u)*3.8))}
+  .rest.on .duo-cta{margin-top:calc(var(--u)*2.4)}
+  .rest.on .duo-cta .btn{padding-top:clamp(9px,calc(var(--u)*2.2),17px);padding-bottom:clamp(9px,calc(var(--u)*2.2),17px)}
 }
 @media(max-width:860px){.rest.on::after{height:170vh}.rest.on .rest-stage{padding:16px 0 48px;justify-content:flex-start}}
 /* smaller screens: the business on top, the apps hang from one line below it */
