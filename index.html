@@ -2285,6 +2285,9 @@ if(helpCard){
 (function(){
   const box = document.getElementById('rest');
   if(!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Laptops and desktops only. On a phone the finger moves the page itself, and holding
+  // it back makes an iPhone shake and get stuck, so there the page simply scrolls.
+  if(window.matchMedia('(pointer: coarse)').matches) return;
   const stage = box.firstElementChild;
   box.classList.add('on');
   const at = { el: box, start: 0, end: 0 };
@@ -2389,7 +2392,7 @@ if(helpCard){
       const left = n % 2 === 0, y = c.offsetTop + c.offsetHeight / 2, x = left ? c.offsetLeft + c.offsetWidth : c.offsetLeft;
       if(!side){ const r = Math.min(9, Math.abs(mid - x)), k = left ? -1 : 1;
         return `M${x} ${y}H${mid + k * r}Q${mid} ${y} ${mid} ${y - r}V${cy + th / 2}`; }
-      const row = (n >> 1) - 1.5, py = cy + row * 36, ty = cy + row * 17, px = left ? hx : hx + hw, ex = left ? tx : tx + tw;
+      const row = (n >> 1) - 1.5, py = cy + row * th * .45, ty = cy + row * th * .21, px = left ? hx : hx + hw, ex = left ? tx : tx + tw;
       const b = (px - x) * .55, d = (ex - px) * .5;
       return `M${x} ${y}C${x + b} ${y} ${px - b} ${py} ${px} ${py}C${px + d} ${py} ${ex - d} ${ty} ${ex} ${ty}`;
     });
