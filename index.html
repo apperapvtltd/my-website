@@ -106,7 +106,7 @@ ul{list-style:none}
 .section-eyebrow,.fund-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:100px;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--blue);background:var(--blue-soft);background:color-mix(in srgb,currentColor 8%,#fff);border:1px solid var(--blue-line);border-color:color-mix(in srgb,currentColor 24%,#fff);margin-bottom:20px;line-height:1.3}
 .section-eyebrow::before,.fund-eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
 .section-title{font-size:clamp(1.9rem,3.3vw,3rem);font-weight:700;letter-spacing:-.025em;color:var(--ink);margin-bottom:16px;line-height:1.12}
-.section-sub{font-size:clamp(1rem,1.3vw,1.2rem);color:var(--muted);line-height:1.6}
+.section-sub{font-size:clamp(1rem,1.3vw,1.2rem);color:var(--muted);line-height:1.6;text-wrap:balance}
 
 /* ── BUTTONS ─────────────────────────────────────────── */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 22px;border-radius:8px;font-size:15.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .2s,border-color .2s,color .2s;white-space:nowrap;border:none;text-decoration:none}
@@ -128,13 +128,13 @@ ul{list-style:none}
 
 /* ── ANNOUNCEMENT BAR ────────────────────────────────── */
 /* Three messages take turns; the bar takes the colour of the one showing */
-.announce{--ann:var(--blue);position:sticky;top:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--ann);color:#fff;z-index:101;overflow:hidden;transition:background-color .5s ease}
+.announce{--ann:var(--blue);position:sticky;top:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--ann);color:#fff;z-index:101;overflow:hidden;transition:background-color .25s ease}
 .announce[data-slide="1"]{--ann:#047857}
 .announce[data-slide="2"]{--ann:var(--ink)}
 .announce[hidden]{display:none}
 .announce-inner{max-width:var(--container);margin:0 auto;padding:0 150px;display:grid;align-items:center;justify-items:center;text-align:center}
-.announce-link{grid-area:1/1;padding:12px 0;opacity:0;visibility:hidden;transform:translateX(var(--x,70px));transition:opacity .33s ease,transform .47s cubic-bezier(.16,.84,.44,1),visibility 0s linear .47s;-webkit-user-drag:none}
-.announce-link.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .33s ease .08s,transform .47s cubic-bezier(.16,.84,.44,1),visibility 0s}
+.announce-link{grid-area:1/1;padding:12px 0;opacity:0;visibility:hidden;transform:translateX(var(--x,70px));transition:opacity .2s ease,transform .28s cubic-bezier(.16,.84,.44,1),visibility 0s linear .28s;-webkit-user-drag:none}
+.announce-link.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease .04s,transform .28s cubic-bezier(.16,.84,.44,1),visibility 0s}
 .announce.is-drag{cursor:grabbing}
 .announce.is-drag .announce-link.is-on{transition:none;pointer-events:none}
 .announce-dots{position:absolute;right:62px;top:50%;transform:translateY(-50%);display:flex}
@@ -376,13 +376,53 @@ nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop
 .trust-badge:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--tb);color:var(--tb)}
 .trust-check{color:var(--tb);font-weight:800}
 
+/* ── SETUP WITH AI ───────────────────────────────────── */
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;margin-top:40px;padding:48px;border-radius:24px;background:var(--blue);color:#fff;scroll-margin-top:170px}
+.setup-title{font-size:clamp(1.75rem,2.7vw,2.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.12;margin-bottom:14px}
+.setup-title span{display:block;text-wrap:balance}
+.setup-text{text-wrap:pretty;font-size:17px;line-height:1.6;color:rgba(255,255,255,.88);max-width:520px;margin-bottom:24px}
+.setup-steps{display:grid;gap:12px;margin-bottom:30px}
+.setup-steps li{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;line-height:1.4}
+.setup-steps li span{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:14px}
+.setup .btn{background:#fff;color:var(--blue)}
+.setup .btn:hover{background:var(--blue-soft)}
+.flow{position:relative;padding:24px;border-radius:18px;background:#fff;color:var(--ink)}
+.flow-head{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:14px}
+.flow-row{display:grid;grid-template-columns:minmax(0,1fr) 148px minmax(0,.74fr);align-items:center}
+.flow-row+.flow-row{margin-top:10px}
+.flow-from,.flow-to{display:flex;align-items:center;min-height:50px;padding:8px 14px;border-radius:12px;font-size:15px;font-weight:600;line-height:1.3}
+.flow-from{background:#F3F5F9;color:var(--ink-80);border:1.5px dashed #CBD2DF}
+.flow-to{justify-content:space-between;gap:8px;background:var(--blue-soft);color:var(--blue);border:1.5px solid var(--blue-line)}
+.flow-to svg{width:20px;height:20px;flex-shrink:0}
+.flow-line{position:relative;height:2px;background:#D6DEEE}
+.flow-line::after{content:'';position:absolute;left:0;top:-4px;width:10px;height:10px;border-radius:50%;background:#F59E0B;opacity:0}
+.flow-hub{position:absolute;z-index:1;width:68px;height:68px;border-radius:20px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;letter-spacing:-.5px;box-shadow:0 0 0 7px #fff,0 14px 26px -8px rgba(29,78,216,.6);transform:translate(-50%,-50%)}
+.flow.run .flow-line::after{animation:flowDot 6.4s ease-in-out calc(var(--i)*.75s) 3 both}
+.flow.run .flow-to{animation:flowTo 6.4s ease calc(var(--i)*.75s) 3 both}
+.flow.run .flow-from{animation:flowFrom 6.4s ease calc(var(--i)*.75s) 3 both}
+.flow.run .flow-hub{animation:flowHub .75s ease-in-out .2s 4}
+@keyframes flowFrom{0%,14%,100%{transform:none}5%{transform:translateX(5px)}}
+@keyframes flowDot{0%{left:0;opacity:0}3%{opacity:1}17%{left:calc(100% - 10px);opacity:1}19%,100%{left:calc(100% - 10px);opacity:0}}
+@keyframes flowTo{0%,16%{opacity:.28;transform:none}20%{opacity:1;transform:scale(1.07)}25%,100%{opacity:1;transform:none}}
+@keyframes flowHub{50%{transform:translate(-50%,-50%) scale(1.08)}}
+@media(max-width:1100px){.setup{grid-template-columns:1fr;gap:34px;padding:40px 36px}}
+@media(max-width:600px){
+  .setup{padding:30px 18px 18px;border-radius:20px;margin-top:28px}
+  .setup .btn{width:100%}
+  .flow{padding:16px 12px}
+  .flow-row{grid-template-columns:minmax(0,1.06fr) 60px minmax(0,1.06fr)}
+  .flow-from,.flow-to{padding:7px 10px;font-size:13px}
+  .flow-to svg{width:17px;height:17px}
+  .flow-hub{width:46px;height:46px;border-radius:14px;font-size:16px;box-shadow:0 0 0 5px #fff,0 10px 18px -8px rgba(29,78,216,.6)}
+}
+
 /* ── TEAM TRAINING STRIP ─────────────────────────────── */
-.team-strip{display:flex;align-items:center;gap:22px;padding:28px 30px;border-radius:16px;border:1px solid rgba(37,99,235,.18);background:linear-gradient(100deg,var(--blue-soft),#fff 70%);transition:box-shadow .22s,transform .22s;margin-top:28px}
+.team-strip{display:flex;align-items:center;gap:22px;padding:28px 30px;border-radius:16px;border:1px solid rgba(37,99,235,.18);background:var(--blue-soft);transition:box-shadow .22s,transform .22s;margin-top:28px}
 .team-strip:hover{box-shadow:var(--shadow-md);transform:translateY(-3px)}
 .team-icon{width:52px;height:52px;border-radius:13px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .team-body{flex:1;min-width:0}
 .team-title{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:4px}
-.team-text{font-size:14px;color:var(--ink-50);line-height:1.6}
+.team-text{font-size:15px;color:var(--muted);line-height:1.6}
 .team-strip .btn{flex-shrink:0}
 
 /* ── STEP GRID (#CallHR) ─────────────────────────────── */
@@ -500,16 +540,16 @@ nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop
 @keyframes stepIn{to{opacity:1;transform:translateY(0)}}
 
 /* ── WHY APPERA ──────────────────────────────────────── */
-.why-section{background:linear-gradient(160deg,#1D4ED8,#1E3A8A);padding:96px 0}
+.why-section{background:var(--blue);padding:96px 0}
 .why-section .section-eyebrow{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}
 .why-section .section-title{color:#fff}
-.why-section .section-sub{color:rgba(255,255,255,.72)}
+.why-section .section-sub{color:rgba(255,255,255,.88)}
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.why-card{background:rgba(255,255,255,.08);border-radius:15px;padding:30px 26px;border:1px solid rgba(255,255,255,.12);transition:background .22s,transform .22s}
-.why-card:hover{background:rgba(255,255,255,.14);transform:translateY(-4px)}
-.why-icon{width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:15px}
-.why-card-title{font-size:15.5px;font-weight:700;color:#fff;margin-bottom:7px}
-.why-card-text{font-size:13.5px;color:rgba(255,255,255,.62);line-height:1.6}
+.why-card{background:#fff;border-radius:16px;padding:28px 26px;border:1px solid #fff;box-shadow:0 16px 30px -22px rgba(8,20,70,.75);transition:transform .22s,box-shadow .22s}
+.why-card:hover{transform:translateY(-4px);box-shadow:0 24px 38px -22px rgba(8,20,70,.9)}
+.why-icon{width:46px;height:46px;border-radius:12px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.why-card-title{font-size:17px;font-weight:700;letter-spacing:-.2px;line-height:1.3;color:var(--ink);margin-bottom:7px}
+.why-card-text{font-size:15px;color:var(--muted);line-height:1.6}
 
 /* ── FAQ ─────────────────────────────────────────────── */
 .faq-list{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
@@ -529,7 +569,7 @@ nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop
 .contact-section{background:var(--off);padding:96px 0}
 .contact-card{background:#fff;border:1px solid var(--border);border-radius:22px;box-shadow:0 4px 14px rgba(13,13,20,.05),0 24px 60px rgba(13,13,20,.08);overflow:hidden}
 .contact-grid{display:grid;grid-template-columns:0.85fr 1.15fr;align-items:stretch}
-.contact-info{background:linear-gradient(165deg,#101019,#1A1A2E);padding:44px 38px;display:flex;flex-direction:column}
+.contact-info{background:var(--ink);padding:44px 38px;display:flex;flex-direction:column}
 .contact-eyebrow{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#7FA6F5;margin-bottom:14px}
 .contact-info-title{font-size:21px;font-weight:700;color:#fff;letter-spacing:-.4px;margin-bottom:8px}
 .contact-info-sub{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65;margin-bottom:24px}
@@ -582,7 +622,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
 /* ── QUICK START WIDGET ──────────────────────────────── */
 .qs-widget{position:fixed;bottom:22px;right:22px;z-index:250;display:flex;flex-direction:column;align-items:flex-end;gap:14px;pointer-events:none}
 .qs-widget>*{pointer-events:auto}
-.qs-launch{width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;border:none;cursor:pointer;box-shadow:0 12px 32px rgba(37,99,235,.45);display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+.qs-launch{width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;border:none;cursor:pointer;box-shadow:0 0 0 3px #fff,0 12px 32px rgba(13,13,20,.3);display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
 .qs-launch:hover{transform:scale(1.06);background:var(--blue-dim)}
 .qs-launch .qs-ico-close{display:none}
 .qs-widget.open .qs-launch .qs-ico-chat{display:none}
@@ -601,6 +641,31 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
 /* ── REVEAL ──────────────────────────────────────────── */
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── GO INSIDE (before the training cards) ───────────────
+   The page scrolls normally; this one stage holds still while scrolling moves a
+   camera from the whole laptop, into its CRM, into one deal, whose blue becomes
+   the background of the section headline. Without JS, or with reduced motion,
+   it is simply the headline on blue. */
+#training{padding-top:0}
+.zoom{position:relative;background:var(--off);margin-bottom:72px}
+.zoom-stage{position:relative;overflow:hidden;background:var(--blue);display:grid;place-items:center;padding:88px 0}
+.zoom-svg,.zoom-intro,.zoom-cap{display:none}
+.zoom .section-header{margin:0 auto;padding:0 var(--gutter);max-width:1080px;position:relative;z-index:3}
+.zoom .section-title{color:#fff;font-size:clamp(2.2rem,5vw,4.6rem);letter-spacing:-.035em;margin-bottom:20px;text-wrap:balance}
+.zoom .section-sub{color:rgba(255,255,255,.86);max-width:760px;margin:0 auto}
+.zoom.on{height:calc(100vh + 250vh)}
+.zoom.on .zoom-stage{position:sticky;top:calc(var(--ann-h) + var(--nav-h));height:calc(100vh - var(--ann-h) - var(--nav-h));height:calc(100dvh - var(--ann-h) - var(--nav-h));padding:0;background:linear-gradient(180deg,var(--off),#E9EEFB)}
+.zoom.on .zoom-svg{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.zoom.on .section-header{opacity:0}
+.zoom.on .zoom-intro{display:block;position:absolute;left:0;right:0;top:clamp(22px,5.2vh,60px);z-index:2;text-align:center;padding:0 var(--gutter)}
+.zoom-intro b{display:block;font-size:clamp(1.9rem,min(4.4vw,7.4vh),4rem);font-weight:700;letter-spacing:-.035em;line-height:1.08;color:var(--ink)}
+.zoom-intro span{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:clamp(15px,2vh,18px);color:var(--muted)}
+.zoom-intro svg{width:18px;height:18px;animation:zoomNudge 1.6s ease-in-out infinite}
+@keyframes zoomNudge{0%,100%{transform:none}50%{transform:translateY(4px)}}
+.zoom.on .zoom-cap{display:block;position:absolute;left:50%;bottom:clamp(20px,5vh,48px);z-index:2;width:max-content;max-width:calc(100% - 40px);padding:13px 22px;border-radius:14px;background:var(--ink);color:#fff;font-size:clamp(15px,1.35vw,19px);font-weight:600;line-height:1.4;text-align:center;opacity:0;box-shadow:0 18px 36px -16px rgba(13,13,20,.6)}
+@media(max-width:840px){.zoom{margin-bottom:48px}.zoom.on .zoom-cap{bottom:84px}.zoom.on{height:calc(100vh + 200vh)}}
+.why-icon svg{width:23px;height:23px;color:var(--blue)}
 
 /* ── RESPONSIVE ──────────────────────────────────────── */
 @media(max-width:1440px){
@@ -844,6 +909,11 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
         },
         {
           "@type": "Question",
+          "name": "Can you set up these applications for my business?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Tell us how your business works today. We use AI to understand your workflow, set up the applications that match it, and then train your team to use them." }
+        },
+        {
+          "@type": "Question",
           "name": "Do you train company teams?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. We run practical team training so your staff can confidently use your CRM, accounting, HR and project tools every day. Sessions are built around your own systems and processes, not generic slides." }
         },
@@ -872,19 +942,19 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
   <div class="announce-inner">
     <a class="announce-link is-on" href="#training">
       <svg class="announce-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
-      <span class="announce-long"><b>Learn business tools:</b> CRM, accounting, HRMS and more. Hands-on practice, no coding needed</span><span class="announce-short"><b>Learn business tools:</b> CRM, accounting, HRMS. No coding</span>
+      <span class="announce-long"><b>Learn business tools.</b> No coding needed</span><span class="announce-short"><b>Learn business tools.</b> No coding</span>
       <span class="announce-sep" aria-hidden="true">&middot;</span>
-      <span class="announce-more"><span>See the training</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+      <span class="announce-more"><span>See how it works</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
     </a>
     <a class="announce-link" href="#funding">
       <svg class="announce-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
-      <span class="announce-long"><b>Startup funding:</b> get your pitch deck, business model and numbers ready for investors</span><span class="announce-short"><b>Startup funding:</b> get your pitch ready for investors</span>
+      <span class="announce-long"><b>Startup funding.</b> Get investor-ready</span><span class="announce-short"><b>Startup funding.</b> Get investor-ready</span>
       <span class="announce-sep" aria-hidden="true">&middot;</span>
-      <span class="announce-more"><span>See funding support</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+      <span class="announce-more"><span>See how it works</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
     </a>
     <a class="announce-link" href="#placement">
       <svg class="announce-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
-      <span class="announce-long"><b>#CallHR:</b> stop waiting for callbacks. Learn to reach HRs directly and get more interview calls</span><span class="announce-short"><b>#CallHR:</b> reach HRs directly, get more interview calls</span>
+      <span class="announce-long"><b>#CallHR.</b> Get more interview calls</span><span class="announce-short"><b>#CallHR.</b> Get more interview calls</span>
       <span class="announce-sep" aria-hidden="true">&middot;</span>
       <span class="announce-more"><span>See how it works</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
     </a>
@@ -911,7 +981,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
       <li class="nav-drop">
         <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-training">Training<svg class="nav-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button>
         <div class="nav-menu" id="menu-training" role="menu">
-          <a href="#training" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">📘</span><span><span class="nav-menu-t">Business applications</span><span class="nav-menu-d">CRM, accounting, HRMS, ATS and more</span></span></a><a href="#team" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">🏢</span><span><span class="nav-menu-t">Team training</span><span class="nav-menu-d">For companies, on the tools you already use</span></span></a>
+          <a href="#training" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">📘</span><span><span class="nav-menu-t">Business applications</span><span class="nav-menu-d">CRM, accounting, HRMS, ATS and more</span></span></a><a href="#setup" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">⚙️</span><span><span class="nav-menu-t">Setup for your business</span><span class="nav-menu-d">We set up the tools around your workflow, using AI</span></span></a><a href="#team" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">🏢</span><span><span class="nav-menu-t">Team training</span><span class="nav-menu-d">For companies, on the tools you already use</span></span></a>
         </div>
       </li>
       <li class="nav-drop">
@@ -960,7 +1030,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
     </button>
   </div>
   <ul class="mmenu-links">
-    <li><details><summary>Training<svg class="nav-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></summary><div class="mmenu-sub"><a href="#training"><span class="nav-menu-ico" aria-hidden="true">📘</span>Business applications</a><a href="#team"><span class="nav-menu-ico" aria-hidden="true">🏢</span>Team training</a></div></details></li>
+    <li><details><summary>Training<svg class="nav-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></summary><div class="mmenu-sub"><a href="#training"><span class="nav-menu-ico" aria-hidden="true">📘</span>Business applications</a><a href="#setup"><span class="nav-menu-ico" aria-hidden="true">⚙️</span>Setup for your business</a><a href="#team"><span class="nav-menu-ico" aria-hidden="true">🏢</span>Team training</a></div></details></li>
     <li><details><summary>Funding<svg class="nav-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></summary><div class="mmenu-sub"><a href="#funding" data-fund-link="pitch"><span class="nav-menu-ico" aria-hidden="true">📋</span>Pitch deck review</a><a href="#funding" data-fund-link="model"><span class="nav-menu-ico" aria-hidden="true">🏗️</span>Business model</a><a href="#funding" data-fund-link="finance"><span class="nav-menu-ico" aria-hidden="true">💹</span>Financial planning</a><a href="#funding" data-fund-link="readiness"><span class="nav-menu-ico" aria-hidden="true">🎯</span>Investor readiness</a></div></details></li>
     <li><details><summary>Placement<svg class="nav-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></summary><div class="mmenu-sub"><a href="#placement"><span class="nav-menu-ico" aria-hidden="true">🎯</span>#CallHR program</a><a href="#how"><span class="nav-menu-ico" aria-hidden="true">🪜</span>How it works</a><a href="#portfolio"><span class="nav-menu-ico" aria-hidden="true">✨</span>Free portfolio setup</a></div></details></li>
     <li><a href="#why">Why AppEra</a></li>
@@ -1110,12 +1180,20 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
 
 <!-- ══ TRAINING ═══════════════════════════════════════════ -->
 <section id="training" class="section">
-  <div class="container">
+  <div class="zoom" id="zoom">
+    <div class="zoom-stage">
+      <svg class="zoom-svg" aria-hidden="true" font-family="Inter,system-ui,sans-serif"><defs><clipPath id="zScreen"><rect width="1000" height="625" rx="7"/></clipPath><linearGradient id="zLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3D47"/><stop offset=".04" stop-color="#16171D"/><stop offset="1" stop-color="#0D0E12"/></linearGradient><linearGradient id="zBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9DDE6"/><stop offset=".35" stop-color="#AEB4C2"/><stop offset="1" stop-color="#70778A"/></linearGradient><linearGradient id="zNotch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7F8698"/><stop offset="1" stop-color="#B9BFCC"/></linearGradient><radialGradient id="zShade"><stop offset="0" stop-color="#0D0D14" stop-opacity=".34"/><stop offset="1" stop-color="#0D0D14" stop-opacity="0"/></radialGradient></defs><g id="zWorld"><ellipse cx="500" cy="692" rx="700" ry="34" fill="url(#zShade)"/><rect x="-24" y="-26" width="1048" height="690" rx="30" fill="url(#zLid)"/><circle cx="500" cy="-13" r="3.500" fill="#3B4152"/><path d="M-112 656H1112v8c0 14-14 24-34 24H-78c-20 0-34-10-34-24z" fill="url(#zBase)"/><path d="M410 656h180c0 8-6 12-14 12H424c-8 0-14-4-14-12z" fill="url(#zNotch)"/><g clip-path="url(#zScreen)"><rect x="0" y="0" width="1000" height="625" rx="0" fill="#F3F5FA"/><rect x="0" y="0" width="158" height="625" rx="0" fill="#111827"/><rect x="18" y="20" width="26" height="26" rx="7" fill="#1D4ED8"/><path d="M25 38l6-11 6 11" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="53" y="38" font-size="14" font-weight="700" fill="#fff" text-anchor="start">CRM</text><rect x="10" y="74" width="138" height="30" rx="8" fill="#1F2A44"/><rect x="22" y="83" width="12" height="12" rx="3.5" fill="#6E93F7"/><text x="44" y="93.5" font-size="12" font-weight="600" fill="#fff" text-anchor="start">Pipeline</text><rect x="22" y="121" width="12" height="12" rx="3.5" fill="#4B5568"/><text x="44" y="131.5" font-size="12" font-weight="450" fill="#AEB6C5" text-anchor="start">Customers</text><rect x="22" y="159" width="12" height="12" rx="3.5" fill="#4B5568"/><text x="44" y="169.5" font-size="12" font-weight="450" fill="#AEB6C5" text-anchor="start">Quotes</text><rect x="22" y="197" width="12" height="12" rx="3.5" fill="#4B5568"/><text x="44" y="207.5" font-size="12" font-weight="450" fill="#AEB6C5" text-anchor="start">Invoices</text><rect x="22" y="235" width="12" height="12" rx="3.5" fill="#4B5568"/><text x="44" y="245.5" font-size="12" font-weight="450" fill="#AEB6C5" text-anchor="start">Follow-ups</text><rect x="22" y="273" width="12" height="12" rx="3.5" fill="#4B5568"/><text x="44" y="283.5" font-size="12" font-weight="450" fill="#AEB6C5" text-anchor="start">Reports</text><rect x="158" y="0" width="842" height="62" rx="0" fill="#fff"/><rect x="158" y="61" width="842" height="1" rx="0" fill="#E1E6F0"/><text x="178" y="38" font-size="18" font-weight="700" fill="#0D0D14" text-anchor="start">Sales pipeline</text><rect x="640" y="18" width="200" height="28" rx="8" fill="#F1F3F8"/><text x="654" y="36" font-size="11" font-weight="400" fill="#6B7385" text-anchor="start">Search customers</text><rect x="854" y="18" width="92" height="28" rx="8" fill="#1D4ED8"/><text x="900" y="36" font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">New deal</text><circle cx="970" cy="32" r="13" fill="#F59E0B"/><text x="970" y="36" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">A</text><rect x="170" y="74" width="202" height="620" rx="11" fill="#E8ECF5"/><text x="183" y="98" font-size="12.5" font-weight="650" fill="#2B3242" text-anchor="start">New lead</text><circle cx="356" cy="94" r="3.5" fill="#6E93F7"/><rect x="374" y="74" width="202" height="620" rx="11" fill="#E8ECF5"/><text x="387" y="98" font-size="12.5" font-weight="650" fill="#2B3242" text-anchor="start">Contacted</text><circle cx="560" cy="94" r="3.5" fill="#A78BFA"/><rect x="578" y="74" width="202" height="620" rx="11" fill="#E8ECF5"/><text x="591" y="98" font-size="12.5" font-weight="650" fill="#2B3242" text-anchor="start">Quote sent</text><circle cx="764" cy="94" r="3.5" fill="#F59E0B"/><rect x="782" y="74" width="202" height="620" rx="11" fill="#E8ECF5"/><text x="795" y="98" font-size="12.5" font-weight="650" fill="#2B3242" text-anchor="start">Sale won</text><circle cx="968" cy="94" r="3.5" fill="#10B981"/><rect x="178" y="224" width="186" height="88" rx="9" fill="#fff" stroke="#E1E6F0"/><text x="191" y="247" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">Kiran Rao</text><text x="191" y="264" font-size="10.5" font-weight="400" fill="#5B6475" text-anchor="start">5 laptops</text><text x="191" y="294" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">₹2,10,000</text><circle cx="344" cy="290" r="9" fill="#DCE6FF"/><rect x="178" y="322" width="186" height="88" rx="9" fill="#fff" stroke="#E1E6F0"/><text x="191" y="345" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">Meera Shah</text><text x="191" y="362" font-size="10.5" font-weight="400" fill="#5B6475" text-anchor="start">Office lamps</text><text x="191" y="392" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">₹18,000</text><circle cx="344" cy="388" r="9" fill="#DCE6FF"/><rect x="178" y="420" width="186" height="88" rx="9" fill="#fff" stroke="#E1E6F0"/><text x="191" y="443" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">Arun Das</text><text x="191" y="460" font-size="10.5" font-weight="400" fill="#5B6475" text-anchor="start">Printer paper</text><text x="191" y="490" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">₹6,500</text><circle cx="344" cy="486" r="9" fill="#DCE6FF"/><rect x="178" y="518" width="186" height="88" rx="9" fill="#fff" stroke="#E1E6F0"/><text x="191" y="541" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">Sana Ali</text><text x="191" y="558" font-size="10.5" font-weight="400" fill="#5B6475" text-anchor="start">2 desks</text><text x="191" y="588" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">₹32,000</text><circle cx="344" cy="584" r="9" fill="#DCE6FF"/><rect x="382" y="126" width="186" height="88" rx="9" fill="#fff" stroke="#E1E6F0"/><text x="395" y="149" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">Farah Khan</text><text x="395" y="166" font-size="10.5" font-weight="400" fill="#5B6475" text-anchor="start">Visitor chairs</text><text x="395" y="196" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">₹40,000</text><circle cx="548" cy="192" r="9" fill="#DCE6FF"/><rect x="382" y="224" width="186" height="88" rx="9" fill="#fff" stroke="#E1E6F0"/><text x="395" y="247" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">Rohit Nair</text><text x="395" y="264" font-size="10.5" font-weight="400" fill="#5B6475" text-anchor="start">Whiteboards</text><text x="395" y="294" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">₹12,000</text><circle cx="548" cy="290" r="9" fill="#DCE6FF"/><rect x="382" y="322" width="186" height="88" rx="9" fill="#fff" stroke="#E1E6F0"/><text x="395" y="345" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">Divya Iyer</text><text x="395" y="362" font-size="10.5" font-weight="400" fill="#5B6475" text-anchor="start">Storage racks</text><text x="395" y="392" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">₹55,000</text><circle cx="548" cy="388" r="9" fill="#DCE6FF"/><rect x="586" y="126" width="186" height="88" rx="9" fill="#fff" stroke="#E1E6F0"/><text x="599" y="149" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">Suresh Babu</text><text x="599" y="166" font-size="10.5" font-weight="400" fill="#5B6475" text-anchor="start">Meeting table</text><text x="599" y="196" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">₹68,000</text><circle cx="752" cy="192" r="9" fill="#DCE6FF"/><rect x="586" y="224" width="186" height="88" rx="9" fill="#fff" stroke="#E1E6F0"/><text x="599" y="247" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">Anita Roy</text><text x="599" y="264" font-size="10.5" font-weight="400" fill="#5B6475" text-anchor="start">8 desks</text><text x="599" y="294" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">₹1,20,000</text><circle cx="752" cy="290" r="9" fill="#DCE6FF"/><rect x="790" y="224" width="186" height="88" rx="9" fill="#fff" stroke="#E1E6F0"/><text x="803" y="247" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">Vikram Jain</text><text x="803" y="264" font-size="10.5" font-weight="400" fill="#5B6475" text-anchor="start">Sofa set</text><text x="803" y="294" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">₹75,000</text><circle cx="956" cy="290" r="9" fill="#DCE6FF"/><rect x="790" y="322" width="186" height="88" rx="9" fill="#fff" stroke="#E1E6F0"/><text x="803" y="345" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">Neha Gupta</text><text x="803" y="362" font-size="10.5" font-weight="400" fill="#5B6475" text-anchor="start">20 chairs</text><text x="803" y="392" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">₹48,000</text><circle cx="956" cy="388" r="9" fill="#DCE6FF"/><rect x="790" y="420" width="186" height="88" rx="9" fill="#fff" stroke="#E1E6F0"/><text x="803" y="443" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">Imran Sheikh</text><text x="803" y="460" font-size="10.5" font-weight="400" fill="#5B6475" text-anchor="start">File cabinets</text><text x="803" y="490" font-size="12.5" font-weight="650" fill="#0D0D14" text-anchor="start">₹22,000</text><circle cx="956" cy="486" r="9" fill="#DCE6FF"/><g id="zDeal" transform="translate(178 126)"><rect x="0" y="0" width="186" height="88" rx="9" fill="#1D4ED8"/><g id="zDealText"><text x="13" y="23" font-size="12.5" font-weight="650" fill="#fff" text-anchor="start">Priya Reddy</text><text x="13" y="40" font-size="10.5" font-weight="400" fill="#D6E2FF" text-anchor="start">10 office chairs</text><text x="13" y="70" font-size="13.5" font-weight="700" fill="#fff" text-anchor="start">₹25,000</text></g><g id="zCoin" transform="translate(178 6) scale(0)"><circle r="14" fill="#F59E0B"/><path d="M-5-6.800h10M-5-2.500h10M-5-6.800c8.600 0 8.600 8.600 0 8.600l6.700 5.800" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g></svg>
+      <p class="zoom-intro" aria-hidden="true"><b>Step inside the software.</b><span>Keep scrolling to go in <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v12M5 11l5 5 5-5"/></svg></span></p>
+      <p class="zoom-cap" aria-hidden="true">Priya asks the price of 10 office chairs.</p>
+      <p class="zoom-cap" aria-hidden="true">Her deal moves step by step until the sale is won. That's a CRM.</p>
     <div class="section-header">
       <p class="section-eyebrow">Business application training</p>
       <h2 class="section-title">Learn the software companies actually run on</h2>
       <p class="section-sub">Most courses teach theory. We show you what each business application does, why teams use it, and how to work inside it with confidence.</p>
     </div>
+    </div>
+  </div>
+  <div class="container">
 
     <div class="app-cards" id="appCards">
       <article class="app-card reveal"><span class="app-scene" aria-hidden="true"><svg viewBox="0 0 120 72"><rect x="6" y="6" width="34" height="60" rx="5" fill="#fff"/><rect x="43" y="6" width="34" height="60" rx="5" fill="#fff"/><rect x="80" y="6" width="34" height="60" rx="5" fill="#fff"/><rect x="10" y="33" width="26" height="12" rx="3" fill="#A9C1FB"/><rect x="10" y="49" width="26" height="12" rx="3" fill="#A9C1FB"/><rect x="47" y="33" width="26" height="12" rx="3" fill="#A9C1FB"/><rect x="84" y="33" width="26" height="12" rx="3" fill="#A9C1FB"/><g class="a deal"><rect x="84" y="13" width="26" height="15" rx="3.5" fill="#1D4ED8"/><rect x="88" y="18" width="12" height="2" rx="1" fill="#fff"/><rect x="88" y="22" width="8" height="2" rx="1" fill="#A9C1FB"/></g><g class="a pay"><circle cx="107" cy="13" r="8" fill="#F59E0B"/><path d="M104.1 9.0h5.9M104.1 11.6h5.9M104.1 9.0c5.1 0 5.1 5.1 0 5.1l4.0 3.5" stroke="#fff" stroke-width="1.52" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><div><h3 class="app-title">CRM</h3><p class="app-sub">Sales, leads and customers</p></div></article>
@@ -1136,17 +1214,36 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
       <span class="trust-badge"><span class="trust-check" aria-hidden="true">✓</span>Doubt support</span>
     </div>
 
+    <div class="setup reveal" id="setup">
+      <div>
+        <h3 class="setup-title"><span>We teach it.</span> <span>We also set it up for you.</span></h3>
+        <p class="setup-text">Tell us how your business works today. We use AI to understand your workflow, then set up these applications to match it.</p>
+        <ol class="setup-steps">
+          <li><span>1</span>We understand your workflow</li>
+          <li><span>2</span>We set up the right applications using AI</li>
+          <li><span>3</span>We train your team to use them</li>
+        </ol>
+        <a href="https://wa.me/919652697238?text=Hi%20AppEra.%20I%20want%20you%20to%20set%20up%20business%20software%20for%20my%20company.%0A%0AMy%20business%20is%3A%20" target="_blank" rel="noopener" class="btn btn-lg">Plan my setup</a>
+      </div>
+      <div class="flow" id="flow" role="img" aria-label="Example: enquiries on WhatsApp move to CRM, bills in Excel to accounting, leave on paper to HRMS, and tasks in group chats to projects.">
+        <div class="flow-head"><span>How you work today</span><span>Your new setup</span></div>
+        <div class="flow-row" style="--i:0"><span class="flow-from">Enquiries on WhatsApp</span><span class="flow-line"></span><span class="flow-to">CRM<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#F59E0B"/><path d="M5.800 10.300l2.800 2.800 5.600-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="flow-row" style="--i:1"><span class="flow-from">Bills in Excel</span><span class="flow-line"></span><span class="flow-to">Accounting<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#F59E0B"/><path d="M5.800 10.300l2.800 2.800 5.600-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="flow-row" style="--i:2"><span class="flow-from">Leave on paper</span><span class="flow-line"></span><span class="flow-to">HRMS<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#F59E0B"/><path d="M5.800 10.300l2.800 2.800 5.600-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="flow-row" style="--i:3"><span class="flow-from">Tasks in group chats</span><span class="flow-line"></span><span class="flow-to">Projects<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#F59E0B"/><path d="M5.800 10.300l2.800 2.800 5.600-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <span class="flow-hub">AI</span>
+      </div>
+    </div>
+
     <div class="team-strip reveal" id="team">
       <div class="team-icon" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 5.5l7-3 7 3-7 3-7-3z"/><path d="M15 5.5v5"/><path d="M4 7.8V11c0 2 1.5 3 4 3s4-1 4-3V7.8"/>
-        </svg>
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M15 10h3a2 2 0 0 1 2 2v9M2.500 21h19M8 7.500h3M8 11.500h3M8 15.500h3"/></svg>
       </div>
       <div class="team-body">
-        <h3 class="team-title">Training for company teams</h3>
-        <p class="team-text">We also train working teams on the tools your business already pays for, using your own processes and data, so people stop guessing and start using the system properly.</p>
+        <h3 class="team-title">Need help for your company?</h3>
+        <p class="team-text">Team training, a new setup, or fixing the software you already pay for. Tell us what is not working and we will suggest where to start.</p>
       </div>
-      <a href="https://cal.com/apperafreedemo/15min" target="_blank" rel="noopener" class="btn btn-blue">Request team training</a>
+      <a href="https://cal.com/apperafreedemo/15min" target="_blank" rel="noopener" class="btn btn-blue">Book a free call</a>
     </div>
 
   </div>
@@ -1384,32 +1481,32 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
     </div>
     <div class="why-grid">
       <article class="why-card reveal">
-        <div class="why-icon" aria-hidden="true">⚙️</div>
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9.500 7.500l5.500 2.600-2.300.8-.9 2.300z"/></svg></div>
         <h3 class="why-card-title">Practical, not theoretical</h3>
         <p class="why-card-text">You work inside real business applications and real scenarios instead of memorising slides.</p>
       </article>
       <article class="why-card reveal">
-        <div class="why-icon" aria-hidden="true">🧩</div>
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M6 20L18 4"/></svg></div>
         <h3 class="why-card-title">No coding needed</h3>
         <p class="why-card-text">Everything starts from zero. If you can use a phone and a browser, you can learn this.</p>
       </article>
       <article class="why-card reveal">
-        <div class="why-icon" aria-hidden="true">🇮🇳</div>
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.500s7.500-6.500 7.500-12a7.500 7.500 0 0 0-15 0c0 5.500 7.500 12 7.500 12z"/><path d="M9.500 6.200h5M9.500 8.500h5M9.500 6.200c4 0 4 4.500 0 4.500l3.500 3"/></svg></div>
         <h3 class="why-card-title">Built for Indian hiring</h3>
         <p class="why-card-text">Designed around how Indian companies actually hire, work and grow.</p>
       </article>
       <article class="why-card reveal">
-        <div class="why-icon" aria-hidden="true">🎯</div>
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.500 7V5.500a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M9 13.500l2.200 2.200 4-4.400"/></svg></div>
         <h3 class="why-card-title">Learn, apply, get placed</h3>
         <p class="why-card-text">Training connects directly to job support, so your skills turn into interview calls.</p>
       </article>
       <article class="why-card reveal">
-        <div class="why-icon" aria-hidden="true">🤝</div>
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.500H5a2 2 0 0 0-2 2V11a2 2 0 0 0 2 2h1v3l3.500-3H14a2 2 0 0 0 2-2V5.500a2 2 0 0 0-2-2z"/><path d="M19 8.500a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-1v3l-3.500-3H11"/></svg></div>
         <h3 class="why-card-title">1-on-1 guidance</h3>
         <p class="why-card-text">You can ask questions and get answers from a person, not a forum.</p>
       </article>
       <article class="why-card reveal">
-        <div class="why-icon" aria-hidden="true">🔗</div>
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.500l9 4.800-9 4.800-9-4.800z"/><path d="M3 12l9 4.800 9-4.800M3 16.700l9 4.800 9-4.800"/></svg></div>
         <h3 class="why-card-title">One place for all three</h3>
         <p class="why-card-text">Training, placement support and funding guidance under one roof.</p>
       </article>
@@ -1446,6 +1543,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
       <div class="faq-item reveal">
         <h3><button class="faq-q" aria-expanded="false">Who can join, only students?<span class="faq-icon" aria-hidden="true"></span></button></h3>
         <div class="faq-a"><div class="faq-a-inner">Anyone can join: students, freshers, job seekers, working professionals who want to upskill, freelancers, and company teams that need training on the tools they already use.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <h3><button class="faq-q" aria-expanded="false">Can you set up these applications for my business?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Tell us how your business works today. We use AI to understand your workflow, set up the applications that match it, and then train your team to use them.</div></div>
       </div>
       <div class="faq-item reveal">
         <h3><button class="faq-q" aria-expanded="false">Do you train company teams?<span class="faq-icon" aria-hidden="true"></span></button></h3>
@@ -1530,6 +1631,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
               <select id="cf-subject" name="subject" required aria-required="true">
                 <option value="">Select one</option>
                 <option>Business application training</option>
+                <option>Software setup for my company</option>
                 <option>Team training for my company</option>
                 <option>Startup funding support</option>
                 <option>Job placement support (#CallHR)</option>
@@ -1570,6 +1672,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
       <p class="footer-h">Services</p>
       <ul>
         <li><a href="#training">Business app training</a></li>
+        <li><a href="#setup">Software setup with AI</a></li>
         <li><a href="#team">Team training</a></li>
         <li><a href="#funding">Startup funding</a></li>
         <li><a href="#placement">Job placement (#CallHR)</a></li>
@@ -1649,7 +1752,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
   });
 
   // Rotate the messages; hold while someone is pointing at, touching or tabbing through the bar
-  const SHOW_MS = 3800;
+  // One second each; slower for people whose device asks for less motion
+  const SHOW_MS = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 5000 : 1000;
   const slides = Array.from(bar.querySelectorAll('.announce-link'));
   const dots = Array.from(bar.querySelectorAll('.announce-dot'));
   let now = 0, timer = null, held = false;
@@ -1815,7 +1919,9 @@ function navHeight(){
 function goToSection(target){
   if(!target) return;
   revealNow(target);
-  const y = target.getBoundingClientRect().top + window.pageYOffset - navHeight();
+  let y = target.getBoundingClientRect().top + window.pageYOffset - navHeight();
+  const zoom = target.querySelector && target.querySelector('.zoom.on');
+  if(zoom) y = zoom.getBoundingClientRect().bottom + window.pageYOffset - window.innerHeight;
   const top = Math.max(0, y);
   const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   try { window.scrollTo({ top: top, behavior: smooth ? 'smooth' : 'auto' }); }
@@ -2294,7 +2400,7 @@ const HELP = {
       ['Working professional', 'a working professional'],
       ['Business owner or team lead', 'a business owner or team lead']
     ],
-    need: [['CRM', 'CRM'], ['Accounting', 'accounting'], ['HR and payroll', 'HR and payroll'], ['Hiring software', 'hiring software']]
+    need: [['CRM', 'CRM'], ['Accounting', 'accounting'], ['HR and payroll', 'HR and payroll'], ['Hiring software', 'hiring software'], ['Set it up for my company', 'setting it up for my company']]
   },
   fund: {
     label: 'Get startup funding',
@@ -2403,6 +2509,95 @@ if(helpCard){
 
   render();
 }
+
+// ── Go inside: scroll moves a camera from the laptop into the CRM ──
+(function(){
+  const box = document.getElementById('zoom');
+  if(!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const stage = box.querySelector('.zoom-stage'), world = document.getElementById('zWorld');
+  const deal = document.getElementById('zDeal'), dealText = document.getElementById('zDealText'), coin = document.getElementById('zCoin');
+  const intro = box.querySelector('.zoom-intro'), caps = Array.from(box.querySelectorAll('.zoom-cap')), head = box.querySelector('.section-header');
+  box.classList.add('on');
+
+  // Drawing units: the laptop's screen is 1000 x 625. The deal card is 186 x 88.
+  const SW = 1000, SH = 625, CARD = { w: 186, h: 88, y: 126, from: 178, to: 790 };
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const span = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+  const ease = t => t * t * t * (t * (t * 6 - 15) + 10);
+  let W = 0, H = 0;
+  function size(){ W = stage.clientWidth; H = stage.clientHeight; }
+
+  // Zoom from view a to view b so it feels like moving straight towards b
+  function fly(a, b, t){
+    const s = Math.exp(Math.log(a.s) + (Math.log(b.s) - Math.log(a.s)) * t);
+    const k = a.s === b.s ? t : (1 / a.s - 1 / s) / (1 / a.s - 1 / b.s);
+    return { s, x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+  }
+
+  function draw(p){
+    // 1. the deal travels New lead -> Quote sent -> Sale won
+    const m = span(p, .42, .64), hop = m < .5 ? ease(span(m, 0, .44)) * 2 / 3 : 2 / 3 + ease(span(m, .56, 1)) / 3;
+    const cx = CARD.from + (CARD.to - CARD.from) * hop, lift = Math.sin((m < .5 ? span(m, 0, .44) : span(m, .56, 1)) * Math.PI);
+    deal.setAttribute('transform', 'translate(' + cx + ' ' + (CARD.y - lift * 10) + ') rotate(' + lift * 2.5 + ' 93 44)');
+    const c = span(p, .63, .68), pop = c <= 0 ? 0 : 1 + Math.sin(c * Math.PI) * .45;
+    coin.setAttribute('transform', 'translate(178 6) scale(' + (c >= 1 ? 1 : pop * Math.min(1, c * 3)) + ')');
+    dealText.setAttribute('opacity', 1 - span(p, .74, .8));
+
+    // 2. the camera
+    const top = H * (H < 560 ? .29 : .25), free = H - top;
+    const far = { s: Math.min(W * .88 / 1230, free * .95 / 735) };
+    far.x = SW / 2; far.y = 332 - (top / 2) / far.s;
+    const s1 = Math.max(W / SW, H / SH) * 1.015, vw = W / s1 / 2, vh = H / s1 / 2;
+    const near = { s: s1, x: clamp(cx + CARD.w / 2, vw, SW - vw), y: clamp(CARD.y + CARD.h / 2, vh, SH - vh) };
+    const deep = { s: Math.max(W / 110, H / 46), x: CARD.to + CARD.w / 2, y: CARD.y + CARD.h / 2 };
+    const v = p < .68 ? fly(far, near, ease(span(p, .08, .42))) : fly(near, deep, ease(span(p, .68, .84)));
+    world.setAttribute('transform', 'translate(' + (W / 2 - v.x * v.s) + ' ' + (H / 2 - v.y * v.s) + ') scale(' + v.s + ')');
+
+    // 3. the words
+    const i = span(p, .08, .2);
+    intro.style.opacity = 1 - i; intro.style.transform = 'translateY(' + -50 * i + 'px)';
+    [[.36, .41, .48, .52], [.53, .57, .68, .72]].forEach((t, n) => {
+      const a = span(p, t[0], t[1]), b = span(p, t[2], t[3]);
+      caps[n].style.opacity = Math.min(a, 1 - b);
+      caps[n].style.transform = 'translate(-50%,' + ((1 - a) * 22 - b * 14) + 'px)';
+    });
+    const h = ease(span(p, .79, .91));
+    head.style.opacity = h; head.style.transform = 'translateY(' + (1 - h) * 60 + 'px) scale(' + (.94 + .06 * h) + ')';
+  }
+
+  // Follow the scroll with a touch of smoothing, and only while the stage is near
+  let now = -1, raf = 0, near = true;
+  function goal(){
+    const r = box.getBoundingClientRect(), st = parseFloat(getComputedStyle(stage).top) || 0;
+    return clamp((st - r.top) / Math.max(1, r.height - H), 0, 1);
+  }
+  function tick(){
+    const g = goal();
+    now = now < 0 || Math.abs(g - now) < .0004 ? g : now + (g - now) * .2;
+    draw(now);
+    raf = near && now !== g ? requestAnimationFrame(tick) : 0;
+  }
+  const wake = () => { if(!raf && near) raf = requestAnimationFrame(tick); };
+  window.addEventListener('scroll', wake, { passive: true });
+  new ResizeObserver(() => { size(); now = -1; wake(); }).observe(stage);
+  new IntersectionObserver(e => { near = e[0].isIntersecting; now = -1; wake(); }, { rootMargin: '200px 0px' }).observe(box);
+  size(); draw(goal());
+})();
+
+// ── Setup with AI: today's habits flow into the right tools ──
+(function(){
+  const flow = document.getElementById('flow');
+  if(!flow) return;
+  const hub = flow.querySelector('.flow-hub'), rows = Array.from(flow.querySelectorAll('.flow-row'));
+  function place(){
+    const line = rows[0].querySelector('.flow-line'), last = rows[rows.length - 1];
+    hub.style.left = rows[0].offsetLeft + line.offsetLeft - rows[0].offsetLeft + line.offsetWidth / 2 + 'px';
+    hub.style.top = (rows[0].offsetTop + last.offsetTop + last.offsetHeight) / 2 + 'px';
+  }
+  place();
+  if('ResizeObserver' in window) new ResizeObserver(place).observe(flow); else window.addEventListener('resize', place);
+  if('IntersectionObserver' in window) new IntersectionObserver(e => flow.classList.toggle('run', e[0].isIntersecting), { threshold: .35 }).observe(flow);
+})();
 
 // ── Training cards: the tools act out their job, one after another ──
 // Runs two rounds each time the section comes into view, then rests.
