@@ -205,52 +205,53 @@ nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop
 .hero-points li{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--muted);font-weight:500}
 .hero-points li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--emerald);flex-shrink:0}
 
-/* Hero visual: the readiness check, laid out as a wide landscape panel */
-.hero-visual{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:22px;opacity:0;animation:fadeInScale .55s cubic-bezier(.16,.84,.44,1) forwards .16s}
-.hero-dots{display:flex;justify-content:center;gap:8px}
-.hero-dot{width:22px;height:6px;border:0;border-radius:100px;background:#D5DAE3;cursor:pointer;padding:0;transition:width .25s ease,background .25s ease}
-.hero-dot[aria-pressed="true"]{width:44px;background:var(--blue)}
-.hero-dot:hover{background:#B6BECC}
-.hero-dot[aria-pressed="true"]:hover{background:var(--blue)}
+/* Hero visual: a card the visitor fills in by tapping; the stub below the
+   tear line is the WhatsApp message it writes */
+.hero-visual{position:relative;opacity:0;animation:fadeInScale .55s cubic-bezier(.16,.84,.44,1) forwards .16s}
+.hero-card{position:relative;z-index:2;width:100%;background:#fff;border:1px solid #DFE4EE;border-radius:22px;overflow:hidden;overflow:clip;box-shadow:0 2px 4px rgba(13,13,20,.04),0 34px 64px -22px rgba(13,13,20,.26)}
+.hero-card[data-mode="learn"]{--hc:#1D4ED8;--hc-tint:#EEF3FF;--hc-line:#BFD0FB;--hc-sh:rgba(29,78,216,.34)}
+.hero-card[data-mode="fund"]{--hc:#047857;--hc-tint:#E9F8F2;--hc-line:#A9DFCB;--hc-sh:rgba(4,120,87,.32)}
+.hero-card[data-mode="job"]{--hc:#7C3AED;--hc-tint:#F5F0FF;--hc-line:#D6C4FA;--hc-sh:rgba(124,58,237,.34)}
+.hc-body{padding:26px 28px 24px}
+.hc-title{font-size:24px;font-weight:700;letter-spacing:-.5px;line-height:1.2;color:var(--ink)}
+.hc-sub{font-size:15px;color:var(--muted);margin:4px 0 18px}
 
-/* Quick check: live self-assessment, colour follows the chosen goal */
-.hero-card{position:relative;z-index:2;width:100%;background:#fff;border:1px solid #E3E7EF;border-radius:18px;padding:30px;box-shadow:0 1px 2px rgba(13,13,20,.04),0 30px 60px -20px rgba(13,13,20,.18)}
-.hero-card[data-mode="job"]{--rc:#0D0D14;--rc-tint:rgba(13,13,20,.05);--rc-line:rgba(13,13,20,.25);--rc-sh:rgba(13,13,20,.28)}
-.hero-card[data-mode="learn"]{--rc:#1D4ED8;--rc-tint:rgba(37,99,235,.07);--rc-line:rgba(37,99,235,.3);--rc-sh:rgba(37,99,235,.32)}
-.hero-card[data-mode="fund"]{--rc:#059669;--rc-tint:rgba(5,150,105,.07);--rc-line:rgba(5,150,105,.3);--rc-sh:rgba(5,150,105,.32)}
+.hc-goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hc-goal{position:relative;display:flex;align-items:center;gap:11px;padding:13px 12px;border:1.5px solid #E1E5EE;border-radius:16px;background:#fff;box-shadow:0 2px 0 #E9ECF3;font-family:inherit;font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.2px;color:var(--ink);text-align:left;cursor:pointer;transition:transform .15s ease,border-color .18s ease,background-color .18s ease,box-shadow .18s ease}
+.hc-ico{flex-shrink:0;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#F1F3F8;color:var(--ink-70);transition:background-color .18s ease,color .18s ease}
+.hc-ico svg{width:21px;height:21px}
+.hc-tick{position:absolute;top:-8px;right:-7px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:var(--hc);color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.5);transition:opacity .15s ease,transform .2s cubic-bezier(.3,1.5,.6,1)}
+.hc-tick svg{width:12px;height:12px}
+.hc-goal[aria-pressed="true"]{border-color:var(--hc);background:var(--hc-tint);box-shadow:0 2px 0 var(--hc-line)}
+.hc-goal[aria-pressed="true"] .hc-ico{background:var(--hc);color:#fff}
+.hc-goal[aria-pressed="true"] .hc-tick{opacity:1;transform:none}
 
-.rc-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:3px}
-.rc-title{font-size:21px;font-weight:700;letter-spacing:-.4px;color:var(--ink)}
-.rc-count{font-size:14px;font-weight:600;color:var(--ink-50);white-space:nowrap}
-.rc-count b{color:var(--rc);font-size:15px;font-weight:800}
-.rc-prompt{font-size:14.5px;color:var(--ink-50);margin-bottom:18px;letter-spacing:-.1px}
+.hc-q{font-size:15.5px;font-weight:700;letter-spacing:-.2px;color:var(--ink);margin:18px 0 9px}
+.hc-q span{font-weight:500;color:var(--muted)}
+.hc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hc-chip{padding:9px 13px;border:1.5px solid #E1E5EE;border-radius:100px;background:#fff;box-shadow:0 2px 0 #E9ECF3;font-family:inherit;font-size:14px;font-weight:500;line-height:1.3;letter-spacing:-.15px;color:var(--ink);cursor:pointer;transition:transform .15s ease,border-color .18s ease,background-color .18s ease,color .18s ease,box-shadow .18s ease}
+.hc-chip[aria-pressed="true"]{background:var(--hc);border-color:var(--hc);color:#fff;box-shadow:0 2px 0 var(--hc-line)}
+.hc-goal:active,.hc-chip:active{transform:translateY(2px);box-shadow:none}
+@media (hover:hover){
+  .hc-goal:hover,.hc-chip:hover{border-color:var(--hc);transform:translateY(-1px)}
+  .hc-goal:active,.hc-chip:active{transform:translateY(2px)}
+}
 
-.rc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#F3F5F9;border-radius:13px;padding:4px;margin-bottom:14px}
-.rc-tab{padding:11px 4px;border:none;border-radius:10px;background:transparent;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:-.1px;color:var(--ink-50);cursor:pointer;transition:color .18s ease,background-color .18s ease,box-shadow .18s ease;white-space:nowrap}
-.rc-tab:hover{color:var(--ink)}
-.rc-tab[aria-pressed="true"]{background:#fff;color:var(--rc);box-shadow:0 1px 3px rgba(13,13,20,.13)}
-
-.rc-who{font-size:14px;color:var(--ink-70);line-height:1.55;margin-bottom:14px;padding:11px 13px;border-radius:12px;background:var(--rc-tint);letter-spacing:-.1px}
-
-#rcList{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.rc-item{display:flex;align-items:flex-start;gap:12px;width:100%;height:100%;text-align:left;padding:15px 16px;border:1px solid #E9EBF2;border-radius:12px;background:#fff;font-family:inherit;cursor:pointer;transition:border-color .18s ease,background-color .18s ease,transform .14s ease}
-.rc-name{display:block;font-size:15px;font-weight:600;letter-spacing:-.1px;color:var(--ink);line-height:1.35}
-.rc-hint{display:block;font-size:13px;font-weight:500;color:var(--ink-50);line-height:1.45;margin-top:2px}
-.rc-item:hover{border-color:var(--rc-line);transform:translateY(-2px)}
-.rc-item[aria-pressed="true"]{background:var(--rc-tint);border-color:var(--rc-line)}
-.rc-item[aria-pressed="true"] .rc-hint{color:var(--ink-70)}
-.rc-item:active{transform:scale(.99);transition-duration:.06s}
-.rc-box{width:20px;height:20px;margin-top:1px;border:1.5px solid #D8DCE7;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:#fff;font-size:11px;font-weight:800;color:transparent;line-height:1;transition:background-color .18s ease,border-color .18s ease}
-.rc-item[aria-pressed="true"] .rc-box{background:var(--rc);border-color:var(--rc);color:#fff}
-
-.rc-bar{height:6px;border-radius:100px;background:#EDEFF5;overflow:hidden;margin:20px 0 16px}
-.rc-foot{display:flex;align-items:center;gap:18px}
-.rc-fill{display:block;height:100%;width:0;border-radius:100px;background:var(--rc);transition:width .35s cubic-bezier(.16,.84,.44,1)}
-.rc-verdict{flex:1;font-size:14.5px;font-weight:600;color:var(--ink-80);min-height:19px;letter-spacing:-.1px}
-.rc-cta{display:flex;flex-shrink:0;align-items:center;justify-content:center;gap:9px;padding:15px 26px;border-radius:8px;background:var(--rc);color:#fff;font-size:16px;font-weight:600;letter-spacing:-.2px;box-shadow:0 6px 16px -4px var(--rc-sh);transition:transform .18s ease,box-shadow .18s ease}
-.rc-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px -4px var(--rc-sh)}
-.rc-cta:active{transform:translateY(0);transition-duration:.06s}
-.rc-wa{width:18px;height:18px;flex-shrink:0}
+/* Tear line and message stub */
+.hc-stub{position:relative;padding:18px 28px 18px;border-top:2px dashed #D3D9E5;background:#F8F9FC}
+.hc-stub::before,.hc-stub::after{content:'';position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#F6F8FB;border:1px solid #DFE4EE}
+.hc-stub::before{left:-12px}
+.hc-stub::after{right:-12px}
+.hc-msg-label{font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.hc-msg{padding:12px 15px;border-radius:4px 14px 14px 14px;background:#fff;border:1px solid #E1E5EE;font-size:15px;line-height:1.5;color:var(--ink-80);min-height:70px}
+.hc-msg b{font-weight:600;color:var(--hc)}
+.hc-msg .is-new{animation:hcIn .3s ease}
+.hc-cta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:15px 24px;border-radius:12px;background:var(--hc);color:#fff;font-size:17px;font-weight:600;letter-spacing:-.2px;box-shadow:0 10px 22px -8px var(--hc-sh);transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.hc-cta svg{width:21px;height:21px;flex-shrink:0}
+.hc-cta:active{transform:scale(.985)}
+@media (hover:hover){.hc-cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px var(--hc-sh)}}
+.hc-note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+@keyframes hcIn{from{opacity:0}to{opacity:1}}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeInScale{from{opacity:0;transform:scale(.92) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
@@ -295,7 +296,7 @@ nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop
 .path-card:hover{box-shadow:0 10px 32px rgba(13,13,20,.10),0 0 0 1px var(--card-accent);transform:translateY(-6px)}
 .path-card:active{transform:translateY(-3px) scale(.995);transition-duration:.06s}
 .path-card.active{box-shadow:0 0 0 2px var(--card-accent),0 12px 40px rgba(13,13,20,.12);border-color:var(--card-accent);transform:translateY(-6px)}
-.path-card--ink{--card-accent:var(--ink);--card-accent-soft:rgba(13,13,20,.05);--card-accent-rgb:13,13,20}
+.path-card--blue{--card-accent:var(--blue);--card-accent-soft:var(--blue-soft);--card-accent-rgb:29,78,216}
 .path-card--purple{--card-accent:var(--purple);--card-accent-soft:var(--purple-soft);--card-accent-rgb:124,58,237}
 .path-card--emerald{--card-accent:var(--emerald);--card-accent-soft:var(--emerald-soft);--card-accent-rgb:5,150,105}
 .path-label{font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--card-accent);margin-bottom:2px;position:relative;z-index:1;display:flex;align-items:center;gap:8px}
@@ -436,7 +437,7 @@ nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop
 .fund-badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--emerald-dim);background:var(--emerald-soft);border:1px solid rgba(5,150,105,.22);border-radius:100px;padding:7px 13px}
 .fund-badge-check{color:var(--emerald);font-weight:800}
 .fund-col{display:flex}
-.fund-card{background:var(--off);border:1px solid var(--border);border-radius:18px;padding:40px 36px;width:100%;display:flex;flex-direction:column;justify-content:center}
+.fund-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:40px 36px;width:100%;display:flex;flex-direction:column;justify-content:center}
 .fund-panel-label{font-size:12px;font-weight:700;color:var(--emerald);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
 .fund-panel-title{font-size:23px;font-weight:800;letter-spacing:-.5px;color:var(--ink);margin-bottom:9px;line-height:1.2}
 .fund-panel-desc{font-size:14px;color:var(--ink-50);line-height:1.6;margin-bottom:32px}
@@ -559,7 +560,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
 @media(max-width:1440px){
   .nav-inner{gap:28px}
   .nav-link{padding:10px 11px;font-size:16px}
-  .hero{padding:88px 0 96px}
+  .hero{padding:48px 0 88px}
   .hero-grid{gap:56px}
 }
 @media(max-width:1200px){
@@ -568,8 +569,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
   .hero-sub{font-size:1.1rem}
   .hero-ctas .btn-lg{padding:17px 28px;font-size:16.5px}
   .hero-points li{font-size:15.5px}
-  #rcList{grid-template-columns:1fr}
-  .rc-foot{flex-direction:column;align-items:stretch;gap:12px}
+}
+@media(min-width:1025px) and (max-width:1200px){
+  .hc-goal{flex-direction:column;align-items:flex-start;gap:10px}
 }
 @media(max-width:1100px){
   .path-card{padding:28px 22px}
@@ -585,8 +587,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
   .hero-grid{grid-template-columns:1fr;gap:56px}
   .hero-headline{font-size:clamp(2.4rem,7vw,4rem)}
   .hero-sub{font-size:1.15rem}
-  #rcList{grid-template-columns:1fr 1fr}
-  .rc-foot{flex-direction:row;align-items:center}
+  .hero-visual{width:100%;max-width:680px;margin:0 auto}
   .howto{grid-template-columns:minmax(0,1fr) 280px;gap:40px}
   .footer-inner{grid-template-columns:1fr 1fr 1fr;gap:40px 32px}
   .footer-main{grid-column:1 / -1}
@@ -594,7 +595,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
 @media(max-width:840px){
   /* Blur behind the sticky header is costly on phones - use a solid bar instead */
   nav{background:rgba(255,255,255,.98);backdrop-filter:none;-webkit-backdrop-filter:none}
-  .path-card:hover,.rc-cta:hover,.qs-launch:hover,.path-result-btn:hover{transform:none}
+  .path-card:hover,.qs-launch:hover,.path-result-btn:hover{transform:none}
   .section,.why-section,.contact-section{padding:64px 0}
   .section-header{margin-bottom:40px}
   .hero-copy .hero-ctas{flex-direction:column;align-items:stretch}
@@ -640,16 +641,17 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
   .hero-ctas .btn-lg{padding:16px 24px;font-size:16.5px}
   .hero-points{flex-direction:column;gap:10px}
   .hero-points li{font-size:15px}
-  .hero-card{padding:20px 18px;border-radius:16px}
-  .rc-title{font-size:18px}
-  .rc-prompt{font-size:13.5px}
-  .rc-tab{font-size:12.5px;padding:10px 2px}
-  .rc-who{font-size:13px;padding:10px 12px}
-  #rcList{grid-template-columns:1fr;gap:8px}
-  .rc-item{padding:12px 13px}
-  .rc-name{font-size:14px}
-  .rc-hint{font-size:12.5px}
-  .rc-foot{flex-direction:column;align-items:stretch;gap:12px}
+  .hero-card{border-radius:18px}
+  .hc-body{padding:22px 18px 20px}
+  .hc-title{font-size:21px}
+  .hc-sub{font-size:14px;margin-bottom:16px}
+  .hc-goals{gap:8px}
+  .hc-goal{flex-direction:column;align-items:flex-start;padding:12px 10px;gap:10px;border-radius:14px;font-size:13.5px}
+  .hc-ico{width:34px;height:34px;border-radius:10px}
+  .hc-ico svg{width:18px;height:18px}
+  .hc-q{font-size:15px;margin:20px 0 10px}
+  .hc-chip{padding:10px 13px}
+  .hc-stub{padding:20px 18px}
   .path-grid{gap:16px}
   .path-card{padding:24px 20px;gap:10px}
   .path-label{font-size:10px}
@@ -700,7 +702,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
       "url": "https://appera.in/",
       "logo": "https://appera.in/media/icon-512.png",
       "email": "info@appera.in",
-      "telephone": "+91-95022-01143",
+      "telephone": "+91-96526-97238",
       "description": "AppEra is a Hyderabad-based company that trains students, job seekers and company teams on real business software such as CRM, accounting, HRMS and ATS, provides job placement support through its #callHR program, and helps startup founders become investor ready.",
       "address": {
         "@type": "PostalAddress",
@@ -838,12 +840,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
     </a>
     <ul class="nav-links">
       <li class="nav-drop">
-        <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-placement">Placement<svg class="nav-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button>
-        <div class="nav-menu" id="menu-placement" role="menu">
-          <a href="#placement" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">🎯</span><span><span class="nav-menu-t">#callHR program</span><span class="nav-menu-d">Reach HRs directly, get more interview calls</span></span></a><a href="#how" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">🪜</span><span><span class="nav-menu-t">How it works</span><span class="nav-menu-d">Five steps from profile to interview</span></span></a><a href="#portfolio" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">✨</span><span><span class="nav-menu-t">Free portfolio setup</span><span class="nav-menu-d">A professional portfolio in 15 minutes</span></span></a>
-        </div>
-      </li>
-      <li class="nav-drop">
         <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-training">Training<svg class="nav-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button>
         <div class="nav-menu" id="menu-training" role="menu">
           <a href="#training" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">📘</span><span><span class="nav-menu-t">Business applications</span><span class="nav-menu-d">CRM, accounting, HRMS, ATS and more</span></span></a><a href="#team" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">🏢</span><span><span class="nav-menu-t">Team training</span><span class="nav-menu-d">For companies, on the tools you already use</span></span></a>
@@ -855,12 +851,18 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
           <a href="#funding" data-fund-link="pitch" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">📋</span><span><span class="nav-menu-t">Pitch deck review</span><span class="nav-menu-d">Sharpen your story, structure and design</span></span></a><a href="#funding" data-fund-link="model" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">🏗️</span><span><span class="nav-menu-t">Business model</span><span class="nav-menu-d">Make it clear, scalable and investable</span></span></a><a href="#funding" data-fund-link="finance" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">💹</span><span><span class="nav-menu-t">Financial planning</span><span class="nav-menu-d">Projections investors can believe</span></span></a><a href="#funding" data-fund-link="readiness" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">🎯</span><span><span class="nav-menu-t">Investor readiness</span><span class="nav-menu-d">Prepare for tough questions</span></span></a>
         </div>
       </li>
+      <li class="nav-drop">
+        <button type="button" class="nav-link" aria-expanded="false" aria-controls="menu-placement">Placement<svg class="nav-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button>
+        <div class="nav-menu" id="menu-placement" role="menu">
+          <a href="#placement" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">🎯</span><span><span class="nav-menu-t">#callHR program</span><span class="nav-menu-d">Reach HRs directly, get more interview calls</span></span></a><a href="#how" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">🪜</span><span><span class="nav-menu-t">How it works</span><span class="nav-menu-d">Five steps from profile to interview</span></span></a><a href="#portfolio" role="menuitem"><span class="nav-menu-ico" aria-hidden="true">✨</span><span><span class="nav-menu-t">Free portfolio setup</span><span class="nav-menu-d">A professional portfolio in 15 minutes</span></span></a>
+        </div>
+      </li>
       <li><a class="nav-link" href="#why">Why AppEra</a></li>
       <li><a class="nav-link" href="#faq">FAQ</a></li>
       <li><a class="nav-link" href="#contact">Contact</a></li>
     </ul>
     <div class="nav-cta-wrap">
-      <a class="nav-call" href="https://wa.me/919502201143" target="_blank" rel="noopener">
+      <a class="nav-call" href="https://wa.me/919652697238" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.05s.87 2.37.99 2.53c.12.17 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
         WhatsApp
       </a>
@@ -889,16 +891,16 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
     </button>
   </div>
   <ul class="mmenu-links">
-    <li><details><summary>Placement<svg class="nav-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></summary><div class="mmenu-sub"><a href="#placement"><span class="nav-menu-ico" aria-hidden="true">🎯</span>#callHR program</a><a href="#how"><span class="nav-menu-ico" aria-hidden="true">🪜</span>How it works</a><a href="#portfolio"><span class="nav-menu-ico" aria-hidden="true">✨</span>Free portfolio setup</a></div></details></li>
     <li><details><summary>Training<svg class="nav-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></summary><div class="mmenu-sub"><a href="#training"><span class="nav-menu-ico" aria-hidden="true">📘</span>Business applications</a><a href="#team"><span class="nav-menu-ico" aria-hidden="true">🏢</span>Team training</a></div></details></li>
     <li><details><summary>Funding<svg class="nav-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></summary><div class="mmenu-sub"><a href="#funding" data-fund-link="pitch"><span class="nav-menu-ico" aria-hidden="true">📋</span>Pitch deck review</a><a href="#funding" data-fund-link="model"><span class="nav-menu-ico" aria-hidden="true">🏗️</span>Business model</a><a href="#funding" data-fund-link="finance"><span class="nav-menu-ico" aria-hidden="true">💹</span>Financial planning</a><a href="#funding" data-fund-link="readiness"><span class="nav-menu-ico" aria-hidden="true">🎯</span>Investor readiness</a></div></details></li>
+    <li><details><summary>Placement<svg class="nav-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></summary><div class="mmenu-sub"><a href="#placement"><span class="nav-menu-ico" aria-hidden="true">🎯</span>#callHR program</a><a href="#how"><span class="nav-menu-ico" aria-hidden="true">🪜</span>How it works</a><a href="#portfolio"><span class="nav-menu-ico" aria-hidden="true">✨</span>Free portfolio setup</a></div></details></li>
     <li><a href="#why">Why AppEra</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="mmenu-cta">
     <a href="https://cal.com/apperafreedemo/15min" target="_blank" rel="noopener" class="btn btn-blue btn-lg">Book a free call</a>
-    <a href="https://wa.me/919502201143" target="_blank" rel="noopener" class="btn btn-outline btn-lg">Chat on WhatsApp</a>
+    <a href="https://wa.me/919652697238" target="_blank" rel="noopener" class="btn btn-outline btn-lg">Chat on WhatsApp</a>
   </div>
 </div>
 
@@ -928,35 +930,29 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
       </div>
 
       <div class="hero-visual">
-        <div class="hero-card" id="readyCheck" data-mode="job">
-          <div class="rc-head">
-            <p class="rc-title">How ready are you?</p>
-            <p class="rc-count"><b id="rcScore">0</b> of <span id="rcTotal">4</span></p>
+        <div class="hero-card" id="helpCard" data-mode="learn">
+          <div class="hc-body">
+            <h2 class="hc-title" id="hcTitle">What do you need help with?</h2>
+            <p class="hc-sub">Tap what fits you. We'll write the message for you.</p>
+            <div class="hc-goals" role="group" aria-labelledby="hcTitle">
+              <button type="button" class="hc-goal" data-mode="learn" aria-pressed="true"><span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2.5 19.5h19"/></svg></span>Learn business software<span class="hc-tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></span></button>
+              <button type="button" class="hc-goal" data-mode="fund" aria-pressed="false"><span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-3-3a21 21 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1 5 0 5 0"/><path d="M12 15v5s3-.6 4-2c1-1.6 0-5 0-5"/><path d="M4.5 16.5C3 17.8 2.500 21.500 2.500 21.500s3.700-.5 5-2c.7-.8.7-2.100-.1-2.900a2.200 2.200 0 0 0-2.900-.1z"/></svg></span>Get startup funding<span class="hc-tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></span></button>
+              <button type="button" class="hc-goal" data-mode="job" aria-pressed="false"><span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.500 7V5.500a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M3 12.500h18M12 11.500v2"/></svg></span>Get a job<span class="hc-tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></span></button>
+            </div>
+            <p class="hc-q" id="hcWhoQ">I am a</p>
+            <div class="hc-chips" id="hcWho" role="group" aria-labelledby="hcWhoQ"></div>
+            <p class="hc-q" id="hcNeedQ">I need help with <span>(one is enough)</span></p>
+            <div class="hc-chips" id="hcNeed" role="group" aria-labelledby="hcNeedQ"></div>
           </div>
-          <p class="rc-prompt" id="rcPrompt">Tick what you already have. We'll show what's missing.</p>
-
-          <div class="rc-tabs" role="group" aria-label="Choose your goal">
-            <button type="button" class="rc-tab" data-mode="job" aria-pressed="true">Get a job</button>
-            <button type="button" class="rc-tab" data-mode="learn" aria-pressed="false">Learn tools</button>
-            <button type="button" class="rc-tab" data-mode="fund" aria-pressed="false">Get funding</button>
+          <div class="hc-stub">
+            <p class="hc-msg-label">Your message</p>
+            <p class="hc-msg" id="hcMsg" aria-live="polite">Hi AppEra. I want to learn business software.</p>
+            <a class="hc-cta" id="hcCta" href="https://wa.me/919652697238" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.05s.87 2.37.99 2.53c.12.17 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+              Chat on WhatsApp
+            </a>
+            <p class="hc-note">Nothing is sent until you press send in WhatsApp.</p>
           </div>
-
-          <p class="rc-who" id="rcWho"></p>
-          <div id="rcList"></div>
-
-          <div class="rc-bar" aria-hidden="true"><span class="rc-fill" id="rcFill"></span></div>
-          <div class="rc-foot">
-          <p class="rc-verdict" id="rcVerdict" aria-live="polite"></p>
-          <a class="rc-cta" id="rcCta" href="https://wa.me/919502201143" target="_blank" rel="noopener">
-            <svg class="rc-wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.05s.87 2.37.99 2.53c.12.17 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
-            <span>Send My Gaps</span>
-          </a>
-          </div>
-        </div>
-        <div class="hero-dots" role="group" aria-label="Switch goal">
-          <button type="button" class="hero-dot" data-mode="job" aria-label="Get a job" aria-pressed="true"></button>
-          <button type="button" class="hero-dot" data-mode="learn" aria-label="Learn tools" aria-pressed="false"></button>
-          <button type="button" class="hero-dot" data-mode="fund" aria-label="Get funding" aria-pressed="false"></button>
         </div>
       </div>
     </div>
@@ -971,24 +967,24 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
     <span class="ticker-item">Accounting Software</span>
     <span class="ticker-item">HRMS &amp; Payroll</span>
     <span class="ticker-item">ATS &amp; Recruitment</span>
-    <span class="ticker-item">Job Placement Support</span>
-    <span class="ticker-item">Interview Preparation</span>
-    <span class="ticker-item">Resume &amp; Portfolio</span>
     <span class="ticker-item">Startup Funding</span>
     <span class="ticker-item">Pitch Deck Support</span>
     <span class="ticker-item">Investor Readiness</span>
+    <span class="ticker-item">Job Placement Support</span>
+    <span class="ticker-item">Interview Preparation</span>
+    <span class="ticker-item">Resume &amp; Portfolio</span>
     <span class="ticker-item">Hyderabad, India</span>
     <span class="ticker-item">Business Application Training</span>
     <span class="ticker-item">CRM Training</span>
     <span class="ticker-item">Accounting Software</span>
     <span class="ticker-item">HRMS &amp; Payroll</span>
     <span class="ticker-item">ATS &amp; Recruitment</span>
-    <span class="ticker-item">Job Placement Support</span>
-    <span class="ticker-item">Interview Preparation</span>
-    <span class="ticker-item">Resume &amp; Portfolio</span>
     <span class="ticker-item">Startup Funding</span>
     <span class="ticker-item">Pitch Deck Support</span>
     <span class="ticker-item">Investor Readiness</span>
+    <span class="ticker-item">Job Placement Support</span>
+    <span class="ticker-item">Interview Preparation</span>
+    <span class="ticker-item">Resume &amp; Portfolio</span>
     <span class="ticker-item">Hyderabad, India</span>
   </div>
 </div>
@@ -1003,13 +999,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
     </div>
 
     <div class="path-grid">
-      <button type="button" class="path-card path-card--purple reveal" data-path="job" aria-controls="pathResult">
-        <span class="path-label">Job seekers</span>
-        <span class="path-title">🎯 Get placed with #callHR</span>
-        <span class="path-text">Learn how to reach HRs directly, build a strong profile, prepare for interviews and turn applications into calls.</span>
-        <span class="path-cta">See how it works &rarr;</span>
-      </button>
-      <button type="button" class="path-card path-card--ink reveal" data-path="learn" aria-controls="pathResult">
+      <button type="button" class="path-card path-card--blue reveal" data-path="learn" aria-controls="pathResult">
         <span class="path-label">Students &amp; employees</span>
         <span class="path-title">📘 Learn business applications</span>
         <span class="path-text">Hands-on training on the software companies run on: CRM, accounting, HRMS, ATS, marketing, projects and more. No coding needed.</span>
@@ -1019,6 +1009,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
         <span class="path-label">Startup founders</span>
         <span class="path-title">🚀 Get funding support</span>
         <span class="path-text">Pitch deck, business model, financials and investor readiness, plus introductions when there is a genuine fit.</span>
+        <span class="path-cta">See how it works &rarr;</span>
+      </button>
+      <button type="button" class="path-card path-card--purple reveal" data-path="job" aria-controls="pathResult">
+        <span class="path-label">Job seekers</span>
+        <span class="path-title">🎯 Get placed with #callHR</span>
+        <span class="path-text">Learn how to reach HRs directly, build a strong profile, prepare for interviews and turn applications into calls.</span>
         <span class="path-cta">See how it works &rarr;</span>
       </button>
     </div>
@@ -1037,6 +1033,150 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
           <span class="path-result-tag">Start here</span>
           <p class="path-result-text path-result-service" id="prService"></p>
           <a class="btn path-result-btn" id="prCta" href="#training">See the training &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRAINING ═══════════════════════════════════════════ -->
+<section id="training" class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Business application training</p>
+      <h2 class="section-title">Learn the software companies actually run on</h2>
+      <p class="section-sub">Most courses teach theory. We show you what each business application does, why teams use it, and how to work inside it with confidence.</p>
+    </div>
+
+    <div class="app-cards">
+      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">📇</span><h3 class="app-title">CRM</h3><p class="app-sub">Sales, leads and customers</p></article>
+      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">📚</span><h3 class="app-title">Accounting</h3><p class="app-sub">Invoices, payments, books</p></article>
+      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">👥</span><h3 class="app-title">HRMS</h3><p class="app-sub">Employees, leave, payroll</p></article>
+      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">🗂️</span><h3 class="app-title">ATS</h3><p class="app-sub">Hiring and recruitment</p></article>
+      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">📣</span><h3 class="app-title">Marketing</h3><p class="app-sub">Campaigns and outreach</p></article>
+      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">⚙️</span><h3 class="app-title">Operations</h3><p class="app-sub">Day-to-day workflows</p></article>
+      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">📐</span><h3 class="app-title">Projects</h3><p class="app-sub">Tasks, tracking, delivery</p></article>
+      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">🎓</span><h3 class="app-title">LMS</h3><p class="app-sub">Online learning systems</p></article>
+    </div>
+
+    <div class="trust-row reveal">
+      <span class="trust-badge"><span class="trust-check" aria-hidden="true">✓</span>No coding required</span>
+      <span class="trust-badge"><span class="trust-check" aria-hidden="true">✓</span>Beginner friendly</span>
+      <span class="trust-badge"><span class="trust-check" aria-hidden="true">✓</span>Hands-on practice</span>
+      <span class="trust-badge"><span class="trust-check" aria-hidden="true">✓</span>Real business examples</span>
+      <span class="trust-badge"><span class="trust-check" aria-hidden="true">✓</span>Doubt support</span>
+    </div>
+
+    <div class="team-strip reveal" id="team">
+      <div class="team-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 5.5l7-3 7 3-7 3-7-3z"/><path d="M15 5.5v5"/><path d="M4 7.8V11c0 2 1.5 3 4 3s4-1 4-3V7.8"/>
+        </svg>
+      </div>
+      <div class="team-body">
+        <h3 class="team-title">Training for company teams</h3>
+        <p class="team-text">We also train working teams on the tools your business already pays for, using your own processes and data, so people stop guessing and start using the system properly.</p>
+      </div>
+      <a href="https://cal.com/apperafreedemo/15min" target="_blank" rel="noopener" class="btn btn-blue">Request team training</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ FUNDING SUPPORT ════════════════════════════════════ -->
+<section id="funding" class="section section-off">
+  <div class="fund-inner">
+    <div class="reveal">
+      <p class="fund-eyebrow">Funding support for startups</p>
+      <h2 class="fund-title">From idea to investor-ready.</h2>
+      <p class="fund-sub">We help founders build a clear story, a solid business model and honest financials, then prepare you for real investor conversations. When there is a genuine fit, we make introductions too.</p>
+
+      <div class="fund-services">
+        <button type="button" class="fund-svc active" data-fund="pitch">
+          <span class="fund-svc-icon" aria-hidden="true">📋</span>
+          <span class="fund-svc-body">
+            <span class="fund-svc-title">Pitch deck review</span>
+            <span class="fund-svc-desc">Sharpen the story, structure and design of your deck.</span>
+          </span>
+          <span class="fund-svc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,3 11,8 6,13"/></svg></span>
+        </button>
+        <button type="button" class="fund-svc" data-fund="model">
+          <span class="fund-svc-icon" aria-hidden="true">🏗️</span>
+          <span class="fund-svc-body">
+            <span class="fund-svc-title">Business model structuring</span>
+            <span class="fund-svc-desc">Make your model clear, scalable and investable.</span>
+          </span>
+          <span class="fund-svc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,3 11,8 6,13"/></svg></span>
+        </button>
+        <button type="button" class="fund-svc" data-fund="finance">
+          <span class="fund-svc-icon" aria-hidden="true">💹</span>
+          <span class="fund-svc-body">
+            <span class="fund-svc-title">Financial planning</span>
+            <span class="fund-svc-desc">Build projections investors can actually believe.</span>
+          </span>
+          <span class="fund-svc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,3 11,8 6,13"/></svg></span>
+        </button>
+        <button type="button" class="fund-svc" data-fund="readiness">
+          <span class="fund-svc-icon" aria-hidden="true">🎯</span>
+          <span class="fund-svc-body">
+            <span class="fund-svc-title">Investor readiness</span>
+            <span class="fund-svc-desc">Prepare for tough questions and due diligence.</span>
+          </span>
+          <span class="fund-svc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,3 11,8 6,13"/></svg></span>
+        </button>
+        <button type="button" class="fund-svc" data-fund="network">
+          <span class="fund-svc-icon" aria-hidden="true">🌐</span>
+          <span class="fund-svc-body">
+            <span class="fund-svc-title">Funding network access</span>
+            <span class="fund-svc-desc">Meet relevant startup networks and investors.</span>
+          </span>
+          <span class="fund-svc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,3 11,8 6,13"/></svg></span>
+        </button>
+      </div>
+
+      <div class="fund-badges">
+        <span class="fund-badge"><span class="fund-badge-check" aria-hidden="true">✓</span>Founder friendly</span>
+        <span class="fund-badge"><span class="fund-badge-check" aria-hidden="true">✓</span>Practical guidance</span>
+        <span class="fund-badge"><span class="fund-badge-check" aria-hidden="true">✓</span>Early stage welcome</span>
+      </div>
+
+      <a href="https://cal.com/apperafreedemo/15min" target="_blank" rel="noopener" class="btn btn-emerald btn-lg">Get funding guidance</a>
+    </div>
+
+    <div class="reveal fund-col">
+      <div class="fund-card">
+        <p class="fund-panel-label">How it works</p>
+        <h3 class="fund-panel-title" id="fundTitle">Pitch deck review</h3>
+        <p class="fund-panel-desc" id="fundDesc">We turn your existing deck into a clear, investor-ready story.</p>
+        <div class="fund-journey" id="fundJourney">
+          <div class="fund-step" style="--i:0">
+            <div class="fund-step-num">1</div>
+            <div class="fund-step-c">
+              <div class="fund-step-title">Share your current deck</div>
+              <div class="fund-step-text">Send what you have and tell us what you are raising for.</div>
+            </div>
+          </div>
+          <div class="fund-step" style="--i:1">
+            <div class="fund-step-num">2</div>
+            <div class="fund-step-c">
+              <div class="fund-step-title">Review and feedback</div>
+              <div class="fund-step-text">We audit structure, narrative, flow and design.</div>
+            </div>
+          </div>
+          <div class="fund-step" style="--i:2">
+            <div class="fund-step-num">3</div>
+            <div class="fund-step-c">
+              <div class="fund-step-title">Refine the story</div>
+              <div class="fund-step-text">We sharpen your problem, traction, numbers and the ask.</div>
+            </div>
+          </div>
+          <div class="fund-step" style="--i:3">
+            <div class="fund-step-num">4</div>
+            <div class="fund-step-c">
+              <div class="fund-step-title">Final investor version</div>
+              <div class="fund-step-text">You leave with a deck you can send with confidence.</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1165,150 +1305,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
   </div>
 </section>
 
-<!-- ══ TRAINING ═══════════════════════════════════════════ -->
-<section id="training" class="section section-off">
-  <div class="container">
-    <div class="section-header">
-      <p class="section-eyebrow">Business application training</p>
-      <h2 class="section-title">Learn the software companies actually run on</h2>
-      <p class="section-sub">Most courses teach theory. We show you what each business application does, why teams use it, and how to work inside it with confidence.</p>
-    </div>
-
-    <div class="app-cards">
-      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">📇</span><h3 class="app-title">CRM</h3><p class="app-sub">Sales, leads and customers</p></article>
-      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">📚</span><h3 class="app-title">Accounting</h3><p class="app-sub">Invoices, payments, books</p></article>
-      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">👥</span><h3 class="app-title">HRMS</h3><p class="app-sub">Employees, leave, payroll</p></article>
-      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">🗂️</span><h3 class="app-title">ATS</h3><p class="app-sub">Hiring and recruitment</p></article>
-      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">📣</span><h3 class="app-title">Marketing</h3><p class="app-sub">Campaigns and outreach</p></article>
-      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">⚙️</span><h3 class="app-title">Operations</h3><p class="app-sub">Day-to-day workflows</p></article>
-      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">📐</span><h3 class="app-title">Projects</h3><p class="app-sub">Tasks, tracking, delivery</p></article>
-      <article class="app-card reveal"><span class="app-icon" aria-hidden="true">🎓</span><h3 class="app-title">LMS</h3><p class="app-sub">Online learning systems</p></article>
-    </div>
-
-    <div class="trust-row reveal">
-      <span class="trust-badge"><span class="trust-check" aria-hidden="true">✓</span>No coding required</span>
-      <span class="trust-badge"><span class="trust-check" aria-hidden="true">✓</span>Beginner friendly</span>
-      <span class="trust-badge"><span class="trust-check" aria-hidden="true">✓</span>Hands-on practice</span>
-      <span class="trust-badge"><span class="trust-check" aria-hidden="true">✓</span>Real business examples</span>
-      <span class="trust-badge"><span class="trust-check" aria-hidden="true">✓</span>Doubt support</span>
-    </div>
-
-    <div class="team-strip reveal" id="team">
-      <div class="team-icon" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 5.5l7-3 7 3-7 3-7-3z"/><path d="M15 5.5v5"/><path d="M4 7.8V11c0 2 1.5 3 4 3s4-1 4-3V7.8"/>
-        </svg>
-      </div>
-      <div class="team-body">
-        <h3 class="team-title">Training for company teams</h3>
-        <p class="team-text">We also train working teams on the tools your business already pays for, using your own processes and data, so people stop guessing and start using the system properly.</p>
-      </div>
-      <a href="https://cal.com/apperafreedemo/15min" target="_blank" rel="noopener" class="btn btn-blue">Request team training</a>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══ FUNDING SUPPORT ════════════════════════════════════ -->
-<section id="funding" class="section">
-  <div class="fund-inner">
-    <div class="reveal">
-      <p class="fund-eyebrow">Funding support for startups</p>
-      <h2 class="fund-title">From idea to investor-ready.</h2>
-      <p class="fund-sub">We help founders build a clear story, a solid business model and honest financials, then prepare you for real investor conversations. When there is a genuine fit, we make introductions too.</p>
-
-      <div class="fund-services">
-        <button type="button" class="fund-svc active" data-fund="pitch">
-          <span class="fund-svc-icon" aria-hidden="true">📋</span>
-          <span class="fund-svc-body">
-            <span class="fund-svc-title">Pitch deck review</span>
-            <span class="fund-svc-desc">Sharpen the story, structure and design of your deck.</span>
-          </span>
-          <span class="fund-svc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,3 11,8 6,13"/></svg></span>
-        </button>
-        <button type="button" class="fund-svc" data-fund="model">
-          <span class="fund-svc-icon" aria-hidden="true">🏗️</span>
-          <span class="fund-svc-body">
-            <span class="fund-svc-title">Business model structuring</span>
-            <span class="fund-svc-desc">Make your model clear, scalable and investable.</span>
-          </span>
-          <span class="fund-svc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,3 11,8 6,13"/></svg></span>
-        </button>
-        <button type="button" class="fund-svc" data-fund="finance">
-          <span class="fund-svc-icon" aria-hidden="true">💹</span>
-          <span class="fund-svc-body">
-            <span class="fund-svc-title">Financial planning</span>
-            <span class="fund-svc-desc">Build projections investors can actually believe.</span>
-          </span>
-          <span class="fund-svc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,3 11,8 6,13"/></svg></span>
-        </button>
-        <button type="button" class="fund-svc" data-fund="readiness">
-          <span class="fund-svc-icon" aria-hidden="true">🎯</span>
-          <span class="fund-svc-body">
-            <span class="fund-svc-title">Investor readiness</span>
-            <span class="fund-svc-desc">Prepare for tough questions and due diligence.</span>
-          </span>
-          <span class="fund-svc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,3 11,8 6,13"/></svg></span>
-        </button>
-        <button type="button" class="fund-svc" data-fund="network">
-          <span class="fund-svc-icon" aria-hidden="true">🌐</span>
-          <span class="fund-svc-body">
-            <span class="fund-svc-title">Funding network access</span>
-            <span class="fund-svc-desc">Meet relevant startup networks and investors.</span>
-          </span>
-          <span class="fund-svc-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,3 11,8 6,13"/></svg></span>
-        </button>
-      </div>
-
-      <div class="fund-badges">
-        <span class="fund-badge"><span class="fund-badge-check" aria-hidden="true">✓</span>Founder friendly</span>
-        <span class="fund-badge"><span class="fund-badge-check" aria-hidden="true">✓</span>Practical guidance</span>
-        <span class="fund-badge"><span class="fund-badge-check" aria-hidden="true">✓</span>Early stage welcome</span>
-      </div>
-
-      <a href="https://cal.com/apperafreedemo/15min" target="_blank" rel="noopener" class="btn btn-emerald btn-lg">Get funding guidance</a>
-    </div>
-
-    <div class="reveal fund-col">
-      <div class="fund-card">
-        <p class="fund-panel-label">How it works</p>
-        <h3 class="fund-panel-title" id="fundTitle">Pitch deck review</h3>
-        <p class="fund-panel-desc" id="fundDesc">We turn your existing deck into a clear, investor-ready story.</p>
-        <div class="fund-journey" id="fundJourney">
-          <div class="fund-step" style="--i:0">
-            <div class="fund-step-num">1</div>
-            <div class="fund-step-c">
-              <div class="fund-step-title">Share your current deck</div>
-              <div class="fund-step-text">Send what you have and tell us what you are raising for.</div>
-            </div>
-          </div>
-          <div class="fund-step" style="--i:1">
-            <div class="fund-step-num">2</div>
-            <div class="fund-step-c">
-              <div class="fund-step-title">Review and feedback</div>
-              <div class="fund-step-text">We audit structure, narrative, flow and design.</div>
-            </div>
-          </div>
-          <div class="fund-step" style="--i:2">
-            <div class="fund-step-num">3</div>
-            <div class="fund-step-c">
-              <div class="fund-step-title">Refine the story</div>
-              <div class="fund-step-text">We sharpen your problem, traction, numbers and the ask.</div>
-            </div>
-          </div>
-          <div class="fund-step" style="--i:3">
-            <div class="fund-step-num">4</div>
-            <div class="fund-step-c">
-              <div class="fund-step-title">Final investor version</div>
-              <div class="fund-step-text">You leave with a deck you can send with confidence.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ══ WHY APPERA ═════════════════════════════════════════ -->
 <section class="why-section" id="why">
   <div class="container">
@@ -1421,11 +1417,11 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
             </span>
             <span><span class="contact-row-label">Email</span>info@appera.in</span>
           </a>
-          <a class="contact-row" href="tel:+919502201143">
+          <a class="contact-row" href="tel:+919652697238">
             <span class="contact-row-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a1 1 0 0 1-1 1A14 14 0 0 1 3 4a1 1 0 0 1 1-1z"/></svg>
             </span>
-            <span><span class="contact-row-label">Phone</span>+91 95022 01143</span>
+            <span><span class="contact-row-label">Phone</span>+91 96526 97238</span>
           </a>
           <div class="contact-row">
             <span class="contact-row-icon" aria-hidden="true">
@@ -1434,7 +1430,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
             <span><span class="contact-row-label">Location</span>Hyderabad, India</span>
           </div>
 
-          <a class="contact-wa-btn" href="https://wa.me/919502201143" target="_blank" rel="noopener">
+          <a class="contact-wa-btn" href="https://wa.me/919652697238" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l1.2-3.6A7 7 0 1 1 7 16.4L3 17z"/><path d="M7.5 7.5c0 3 2 5 5 5"/></svg>
             Chat on WhatsApp
           </a>
@@ -1465,9 +1461,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
               <select id="cf-subject" name="subject" required aria-required="true">
                 <option value="">Select one</option>
                 <option>Business application training</option>
-                <option>Job placement support (#callHR)</option>
                 <option>Team training for my company</option>
                 <option>Startup funding support</option>
+                <option>Job placement support (#callHR)</option>
                 <option>Something else</option>
               </select>
               <span class="field-err" id="err-subject"></span>
@@ -1504,10 +1500,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
     <div class="footer-col">
       <p class="footer-h">Services</p>
       <ul>
-        <li><a href="#placement">Job placement (#callHR)</a></li>
         <li><a href="#training">Business app training</a></li>
         <li><a href="#team">Team training</a></li>
         <li><a href="#funding">Startup funding</a></li>
+        <li><a href="#placement">Job placement (#callHR)</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -1523,8 +1519,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
       <p class="footer-h">Get in touch</p>
       <ul>
         <li><a href="mailto:info@appera.in">info@appera.in</a></li>
-        <li><a href="tel:+919502201143">+91 95022 01143</a></li>
-        <li><a href="https://wa.me/919502201143" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="tel:+919652697238">+91 96526 97238</a></li>
+        <li><a href="https://wa.me/919652697238" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><span>Hyderabad, India</span></li>
       </ul>
     </div>
@@ -1545,8 +1541,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
     </div>
     <div class="qs-btns">
       <button type="button" data-target="#training">📘 I want to learn business software</button>
-      <button type="button" data-target="#placement">🎯 I want a job</button>
       <button type="button" data-target="#funding">🚀 I need funding support</button>
+      <button type="button" data-target="#placement">🎯 I want a job</button>
     </div>
   </div>
   <button class="qs-launch" id="qsLaunch" aria-label="Open quick start">
@@ -1822,8 +1818,8 @@ window.addEventListener('resize', () => {
 // ── "Choose your path" result panel ───────────────────────
 const PATHS = {
   learn: {
-    accent: 'var(--ink)',
-    accentBorder: 'rgba(13,13,20,.2)',
+    accent: 'var(--blue)',
+    accentBorder: 'rgba(29,78,216,.2)',
     problem: "You have a degree or a job, but you have never worked inside the software companies actually use.",
     solution: "We train you on CRM, accounting, HRMS, ATS and more, with hands-on practice and real business examples.",
     service: "Business Application Training",
@@ -2077,7 +2073,7 @@ form.addEventListener('submit', async e => {
     note.className = 'form-note bad';
     note.textContent = 'Could not send just now. Reach us directly: ';
     const wa = document.createElement('a');
-    wa.href = 'https://wa.me/919502201143?text=' + encodeURIComponent(mailSubject + '\n\n' + plain);
+    wa.href = 'https://wa.me/919652697238?text=' + encodeURIComponent(mailSubject + '\n\n' + plain);
     wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = 'WhatsApp';
     const mail = document.createElement('a');
     mail.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(mailSubject) +
@@ -2127,142 +2123,127 @@ form.addEventListener('submit', async e => {
   }
 });
 
-// ── Quick check widget ────────────────────────────────────
-// Sends the visitor's answers to AppEra on WhatsApp. wa.me pre-fills the
-// message; WhatsApp itself requires the person to press send.
-const WA_NUMBER = '919502201143';
-const RC_DATA = {
-  job: {
-    label: 'Get a job',
-    who: '\u{1F3AF} For students and job seekers who want more interview calls.',
-    prompt: "Tick what you already have. We'll show what's missing.",
-    items: [
-      ['Resume ready', 'Updated, and changed to match each job you apply for'],
-      ['Portfolio link', 'One link that shows work you have actually done'],
-      ['HR contacts', 'Names and emails of people who can actually hire you'],
-      ['Interview practice', 'You have said your answers out loud, not just read them']
-    ]
-  },
+// ── Help card (hero) ──────────────────────────────────────
+// The visitor taps what they need and who they are; the card writes the
+// WhatsApp message. Every question is optional and the button always works.
+// wa.me only pre-fills the message: the visitor still presses send.
+const WA_NUMBER = '919652697238';
+const HELP = {
   learn: {
     label: 'Learn business software',
-    who: '\u{1F4BB} For students and employees learning the software companies use every day.',
-    prompt: 'Tick the software you have already used.',
-    items: [
-      ['CRM', 'Track leads, customers and sales in one place'],
-      ['Accounting software', 'Make invoices, record payments, check the books'],
-      ['HR and payroll software', 'Employee records, leave requests, salary runs'],
-      ['Hiring software (ATS)', 'Post a job, shortlist people, track candidates']
-    ]
+    goal: 'I want to learn business software.',
+    who: [
+      ['Student or fresher', 'a student or fresher'],
+      ['Working professional', 'a working professional'],
+      ['Business owner or team lead', 'a business owner or team lead']
+    ],
+    need: [['CRM', 'CRM'], ['Accounting', 'accounting'], ['HR and payroll', 'HR and payroll'], ['Hiring software', 'hiring software']]
   },
   fund: {
-    label: 'Get funding',
-    who: '\u{1F680} For founders getting ready to raise their first round.',
-    prompt: 'Tick what is ready today.',
-    items: [
-      ['Pitch deck', '10 to 12 slides you could send an investor today'],
-      ['Revenue model', 'You can explain in one line how you make money'],
-      ['Financial projections', 'Your numbers for the next 12 months'],
-      ['Investor list', 'Specific investors who fund your stage and sector']
-    ]
+    label: 'Get startup funding',
+    goal: 'I want help getting startup funding.',
+    who: [
+      ['Founder with an idea', 'a founder with an idea'],
+      ['Founder with a product', 'a founder with a product'],
+      ['Founder with paying customers', 'a founder with paying customers']
+    ],
+    need: [['Pitch deck', 'my pitch deck'], ['Business model', 'my business model'], ['Financial projections', 'financial projections'], ['Meeting investors', 'meeting investors']]
+  },
+  job: {
+    label: 'Get a job',
+    goal: 'I want to get a job.',
+    who: [
+      ['Student', 'a student'],
+      ['Fresher looking for work', 'a fresher looking for work'],
+      ['Professional changing jobs', 'a professional changing jobs']
+    ],
+    need: [['Resume', 'my resume'], ['Portfolio', 'my portfolio'], ['Reaching HRs', 'reaching HRs'], ['Interview practice', 'interview practice']]
   }
 };
-const RC_VERDICT = [
-  'Start here. Everyone begins at zero.',
-  '1 done, 3 to go.',
-  'Halfway there, 2 to go.',
-  'Almost there, 1 to go.',
-  'All done. You are ready.'
-];
 
-const rcCard = document.getElementById('readyCheck');
-if(rcCard){
-  const rcList = document.getElementById('rcList');
-  const rcFill = document.getElementById('rcFill');
-  const rcScore = document.getElementById('rcScore');
-  const rcTotal = document.getElementById('rcTotal');
-  const rcVerdict = document.getElementById('rcVerdict');
-  const rcPrompt = document.getElementById('rcPrompt');
-  const rcWho = document.getElementById('rcWho');
-  const rcCta = document.getElementById('rcCta');
-  const rcTabs = Array.from(document.querySelectorAll('.rc-tab'));
-  const rcDots = Array.from(document.querySelectorAll('.hero-dot'));
-  const picked = { job: [], learn: [], fund: [] };
-  let mode = 'job';
+const helpCard = document.getElementById('helpCard');
+if(helpCard){
+  const whoBox = document.getElementById('hcWho');
+  const needBox = document.getElementById('hcNeed');
+  const msgBox = document.getElementById('hcMsg');
+  const cta = document.getElementById('hcCta');
+  const goals = Array.from(helpCard.querySelectorAll('.hc-goal'));
+  // Answers are kept per goal, so switching back and forth loses nothing
+  const answers = {};
+  Object.keys(HELP).forEach(k => { answers[k] = { who: -1, need: [], unsure: false }; });
+  let mode = 'learn';
+  let lastParts = [];
 
-  function waLink(){
-    const d = RC_DATA[mode];
-    const chosen = picked[mode];
-    const have = [], need = [];
-    d.items.forEach((pair, i) => (chosen.indexOf(i) > -1 ? have : need).push(pair[0]));
-    let msg = 'Hi AppEra \u{1F44B}\n\nI did the quick check on your website.\nGoal: ' + d.label + '\n\n';
-    if(have.length) msg += 'Already have:\n' + have.map(x => '- ' + x).join('\n') + '\n\n';
-    msg += need.length
-      ? 'Need help with:\n' + need.map(x => '- ' + x).join('\n') + '\n\n'
-      : 'I have all four ready, but I would still like to talk.\n\n';
-    msg += 'Can you guide me on the next step?';
-    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+  // "a", "a and b", "a, b, and c"
+  function list(a){
+    if(a.length < 3) return a.join(' and ');
+    return a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1];
   }
 
-  function paint(){
-    const d = RC_DATA[mode];
-    const total = d.items.length;
-    const n = picked[mode].length;
-    rcFill.style.width = (n / total * 100) + '%';
-    rcScore.textContent = n;
-    rcTotal.textContent = total;
-    rcVerdict.textContent = RC_VERDICT[n];
-    rcCta.setAttribute('href', waLink());
+  // Message as [plain text, highlighted answer, plain text] pieces
+  function parts(){
+    const d = HELP[mode], a = answers[mode];
+    const out = [['Hi AppEra. ' + d.goal, '', '']];
+    if(a.who > -1) out.push([' I am ', d.who[a.who][1], '.']);
+    if(a.unsure) out.push([' I am ', 'not sure where to start', '.']);
+    else if(a.need.length) out.push([' I need help with ', list(a.need.map(i => d.need[i][1])), '.']);
+    return out;
+  }
+
+  function sync(){
+    const a = answers[mode], p = parts();
+    whoBox.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(a.who === i)));
+    needBox.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === HELP[mode].need.length ? a.unsure : a.need.includes(i))));
+    const text = p.map(x => x.join(''));
+    msgBox.textContent = '';
+    p.forEach((x, i) => {
+      const span = document.createElement('span');
+      if(!lastParts.includes(text[i])) span.className = 'is-new';
+      span.append(x[0]);
+      if(x[1]){ const b = document.createElement('b'); b.textContent = x[1]; span.append(b, x[2]); }
+      msgBox.appendChild(span);
+    });
+    lastParts = text;
+    cta.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text.join(''));
+  }
+
+  function chip(box, label, onTap){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hc-chip';
+    b.textContent = label;
+    b.addEventListener('click', () => { onTap(answers[mode]); sync(); });
+    box.appendChild(b);
   }
 
   function render(){
-    const d = RC_DATA[mode];
-    rcCard.setAttribute('data-mode', mode);
-    rcPrompt.textContent = d.prompt;
-    rcWho.textContent = d.who;
-    rcList.textContent = '';
-    d.items.forEach((pair, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'rc-item';
-      b.setAttribute('aria-pressed', picked[mode].indexOf(i) > -1 ? 'true' : 'false');
-      const box = document.createElement('span');
-      box.className = 'rc-box';
-      box.setAttribute('aria-hidden', 'true');
-      box.textContent = '\u2713';
-      const body = document.createElement('span');
-      const name = document.createElement('span');
-      name.className = 'rc-name';
-      name.textContent = pair[0];
-      const hint = document.createElement('span');
-      hint.className = 'rc-hint';
-      hint.textContent = pair[1];
-      body.appendChild(name); body.appendChild(hint);
-      b.appendChild(box); b.appendChild(body);
-      b.addEventListener('click', () => {
-        const at = picked[mode].indexOf(i);
-        if(at > -1) picked[mode].splice(at, 1); else picked[mode].push(i);
-        b.setAttribute('aria-pressed', at > -1 ? 'false' : 'true');
-        paint();
-      });
-      rcList.appendChild(b);
-    });
-    rcTabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.mode === mode ? 'true' : 'false'));
-    rcDots.forEach(t => t.setAttribute('aria-pressed', t.dataset.mode === mode ? 'true' : 'false'));
-    paint();
+    const d = HELP[mode];
+    helpCard.setAttribute('data-mode', mode);
+    goals.forEach(g => g.setAttribute('aria-pressed', String(g.dataset.mode === mode)));
+    whoBox.textContent = '';
+    needBox.textContent = '';
+    d.who.forEach((x, i) => chip(whoBox, x[0], a => { a.who = a.who === i ? -1 : i; }));
+    d.need.forEach((x, i) => chip(needBox, x[0], a => {
+      a.unsure = false;
+      a.need = a.need.includes(i) ? a.need.filter(n => n !== i) : a.need.concat(i).sort();
+    }));
+    chip(needBox, 'Not sure yet', a => { a.unsure = !a.unsure; a.need = []; });
+    sync();
   }
 
-  // Track each lead in Google Analytics
-  rcCta.addEventListener('click', () => {
-    if(typeof gtag === 'function'){
-      gtag('event', 'whatsapp_lead', {
-        goal: RC_DATA[mode].label,
-        have: picked[mode].length,
-        missing: RC_DATA[mode].items.length - picked[mode].length
-      });
-    }
+  goals.forEach(g => g.addEventListener('click', () => { if(g.dataset.mode !== mode){ mode = g.dataset.mode; render(); } }));
+
+  // Track each lead in Google Analytics, including who they said they are
+  cta.addEventListener('click', () => {
+    if(typeof gtag !== 'function') return;
+    const d = HELP[mode], a = answers[mode];
+    gtag('event', 'whatsapp_lead', {
+      goal: d.label,
+      visitor_type: a.who > -1 ? d.who[a.who][0] : 'Not given',
+      needs: a.unsure ? 'Not sure yet' : (a.need.map(i => d.need[i][0]).join(', ') || 'Not given')
+    });
   });
 
-  rcTabs.concat(rcDots).forEach(t => t.addEventListener('click', () => { mode = t.dataset.mode; render(); }));
   render();
 }
 
