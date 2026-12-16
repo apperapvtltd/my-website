@@ -208,11 +208,13 @@ nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop
 .hero-tag{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:100px;font-size:17px;font-weight:500;color:var(--blue);letter-spacing:0;margin-bottom:32px;animation-delay:.04s;line-height:1.3}
 .hero .hero-sub{max-width:none}
 .hero-sub p+p{margin-top:10px}
-@media(min-width:1025px){.hero .hero-sub{font-size:clamp(.95rem,1.18vw,1.28rem);margin-bottom:36px}}
+@media(min-width:1025px){.hero .hero-sub{font-size:clamp(1.05rem,1.42vw,1.5rem);margin-bottom:36px}}
 .hero-sub{text-wrap:pretty}
 .hero-sub b{font-weight:700}
 .hs-biz{color:var(--blue)}.hs-job{color:var(--ink)}.hs-fund{color:#047857}
 .hero-tag br{display:none}
+.hero .hero-ctas{margin-bottom:0}
+@media(min-width:1025px){.hero .hero-copy{align-self:start;padding-top:12px}}
 .hero-tag-dot{width:9px;height:9px;border-radius:50%;background:var(--blue);flex-shrink:0;box-shadow:0 0 0 0 rgba(29,78,216,.6);animation:pulse 2.2s infinite}
 .hero-headline{font-size:clamp(2.6rem,4vw,4.5rem);font-weight:700;line-height:1.08;letter-spacing:-.03em;color:var(--ink);margin-bottom:30px;animation:none;opacity:1;position:relative;z-index:1}
 .hero-headline .hl-line{display:block;opacity:0;animation:fadeUp .5s cubic-bezier(.16,.84,.44,1) forwards;animation-delay:var(--d)}
@@ -222,9 +224,6 @@ nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop
 .hero-sub{font-size:clamp(1.05rem,1.35vw,1.5rem);color:var(--muted);max-width:720px;margin-bottom:44px;line-height:1.5;animation-delay:.22s;font-weight:400}
 .hero-ctas{display:flex;align-items:center;gap:16px;margin-bottom:44px;flex-wrap:wrap;animation-delay:.28s}
 .hero-ctas .btn-lg{padding:19px 38px;font-size:18px}
-.hero-points{display:flex;flex-wrap:wrap;gap:12px 32px;animation-delay:.4s}
-.hero-points li{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--muted);font-weight:500}
-.hero-points li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--emerald);flex-shrink:0}
 
 /* Hero visual: a card the visitor fills in by tapping; the stub below the
    tear line is the WhatsApp message it writes */
@@ -703,7 +702,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
   .hero-headline{font-size:clamp(2.4rem,4.2vw,3.6rem)}
   .hero-sub{font-size:1.1rem}
   .hero-ctas .btn-lg{padding:17px 28px;font-size:16.5px}
-  .hero-points li{font-size:15.5px}
 }
 @media(min-width:1025px) and (max-width:1200px){
   .hc-goal{flex-direction:column;align-items:flex-start;gap:10px}
@@ -768,11 +766,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
   .hero-grid{gap:40px}
   .hero-tag{font-size:14px;padding:8px 14px;gap:8px;margin-bottom:22px}
   .hero-headline{font-size:clamp(1.75rem,8.3vw,2.9rem);letter-spacing:-.035em;margin-bottom:20px}
-  .hero-sub{font-size:1.02rem;margin-bottom:30px}
+  .hero-sub{font-size:1.05rem;margin-bottom:30px}.hero-sub b{display:block}
   .hero-ctas{margin-bottom:30px;gap:12px}
   .hero-ctas .btn-lg{padding:16px 24px;font-size:16.5px}
-  .hero-points{flex-direction:column;gap:10px}
-  .hero-points li{font-size:15px}
   .hero-card{border-radius:18px}
   .hc-body{padding:22px 18px 20px}
   .hc-title{font-size:21px}
@@ -1057,19 +1053,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
           <span class="hl-line hl-emerald" style="--d:.2s">Funding for Startups.</span>
         </h1>
         <div class="hero-sub">
-          <p><b class="hs-biz">Have a business?</b> We make your software fit your business, or build a new one.</p>
-          <p><b class="hs-job">Need a job?</b> We teach you business software and how to call the HR.</p>
-          <p><b class="hs-fund">Have a startup?</b> We help you get ready for startup funding.</p>
+          <p><b class="hs-biz">Have a business?</b> We fix or build software that works your way.</p>
+          <p><b class="hs-job">Need a job?</b> We show you how to call the HR directly.</p>
+          <p><b class="hs-fund">Have a startup?</b> We get you ready to meet investors.</p>
         </div>
         <div class="hero-ctas">
           <a href="https://cal.com/apperafreedemo/15min" target="_blank" rel="noopener" class="btn btn-blue btn-lg">Book a free call<svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
           <a href="#training" class="btn btn-outline btn-lg"><svg class="btn-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M8.2 6.8v6.4l5-3.2z" fill="currentColor"/></svg>See how it works</a>
         </div>
-        <ul class="hero-points">
-          <li>No coding needed</li>
-          <li>1-on-1 guidance</li>
-          <li>Built for Indian hiring</li>
-        </ul>
       </div>
 
       <div class="hero-visual">
