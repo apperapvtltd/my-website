@@ -108,6 +108,42 @@
     {
       "source": "/ERP",
       "destination": "/erp"
+    },
+    {
+      "source": "/Process-Optimisation",
+      "destination": "/process-optimisation"
+    },
+    {
+      "source": "/Workflow-Automation",
+      "destination": "/workflow-automation"
+    },
+    {
+      "source": "/AI-Assistants",
+      "destination": "/ai-assistants"
+    },
+    {
+      "source": "/AI-Connection",
+      "destination": "/ai-connection"
+    },
+    {
+      "source": "/Accounts-Setup",
+      "destination": "/accounts-setup"
+    },
+    {
+      "source": "/HR-Payroll-Setup",
+      "destination": "/hr-payroll-setup"
+    },
+    {
+      "source": "/App-Connection",
+      "destination": "/app-connection"
+    },
+    {
+      "source": "/Custom-Software",
+      "destination": "/custom-software"
+    },
+    {
+      "source": "/Team-Training",
+      "destination": "/team-training"
     }
   ]
 }
