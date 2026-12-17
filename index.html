@@ -715,6 +715,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
 .zoom.on{height:calc(100vh + 470vh);overflow-anchor:none}
 .zoom.on .zoom-stage{position:sticky;top:calc(var(--ann-h) + var(--nav-h));height:calc(100vh - var(--ann-h) - var(--nav-h));height:calc(100dvh - var(--ann-h) - var(--nav-h));padding:0;background:linear-gradient(180deg,var(--off),#E9EEFB)}
 .zoom.on .zoom-svg{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.zoom-svg text{text-rendering:geometricPrecision} /* the text is measured once, not again at every zoom size */
 .zoom.on .section-header{opacity:0}
 .zoom.on .zoom-intro{display:block;position:absolute;left:0;right:0;top:clamp(22px,5.2vh,60px);z-index:2;text-align:center;padding:0 var(--gutter)}
 .zoom-intro b{display:block;font-size:clamp(1.9rem,min(4.4vw,7.4vh),4rem);font-weight:700;letter-spacing:-.035em;line-height:1.08;color:var(--ink)}
@@ -723,6 +724,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.6);padding:72px 0 0}
 @keyframes zoomNudge{0%,100%{transform:none}50%{transform:translateY(4px)}}
 .zoom.on .zoom-cap{display:block;position:absolute;left:50%;bottom:clamp(20px,5vh,48px);z-index:2;width:max-content;max-width:calc(100% - 40px);padding:13px 22px;border-radius:14px;background:var(--ink);color:#fff;font-size:clamp(15px,1.35vw,19px);font-weight:600;line-height:1.4;text-align:center;opacity:0;box-shadow:0 18px 36px -16px rgba(13,13,20,.6)}
 @media(max-width:840px){.zoom{margin-bottom:48px}.zoom.on .zoom-cap{bottom:84px}.zoom.on{height:calc(100vh + 470vh)}}
+/* phones and tablets: plain scrolling over a short stretch. Fixed sizes, so nothing moves when the address bar hides */
+.zoom.on.native{height:calc(100vh + 100vh);height:calc(100lvh + 100lvh)}
+.zoom.on.native .zoom-stage{height:calc(100vh - var(--ann-h) - var(--nav-h));height:calc(100lvh - var(--ann-h) - var(--nav-h))}
+.zoom.on.native .zoom-cap{bottom:84px;bottom:calc(84px + 100lvh - 100svh)}
 
 /* ── RESPONSIVE ──────────────────────────────────────── */
 @media(max-width:1440px){
@@ -2168,6 +2173,10 @@ if(helpCard){
   render();
 }
 
+// Phones and tablets scroll by finger: there the scripts below only watch the page and never move it
+const byFinger = window.matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+  || (navigator.maxTouchPoints > 1 && !window.matchMedia('(any-hover: hover)').matches);
+
 // ── Go inside: scroll moves a camera from the laptop into the CRM ──
 (function(){
   const box = document.getElementById('zoom');
@@ -2177,6 +2186,7 @@ if(helpCard){
   const cols = [document.getElementById('zCol1'), document.getElementById('zCol2')];
   const intro = box.querySelector('.zoom-intro'), caps = Array.from(box.querySelectorAll('.zoom-cap')), head = box.querySelector('.section-header');
   box.classList.add('on');
+  box.classList.toggle('native', byFinger);
 
   // Drawing units: the laptop's screen is 1000 x 625. The deal card is 186 x 88.
   const SW = 1000, SH = 625, CARD = { w: 186, h: 88, y: 126, from: 178, to: 790 };
@@ -2194,18 +2204,20 @@ if(helpCard){
     return { s, x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
   }
 
+  const said = new Map();
+  const set = (el, name, v) => { const id = name + (el.id || ''); if(said.get(id) !== v){ said.set(id, v); el.setAttribute(name, v); } }; // only what changed
   function draw(p){
     // 1. the deal travels New lead -> Contacted -> Quote sent -> Sale won
     const m = span(p, .33, .52) * 3, part = [0, 1, 2].map(i => span(m, i, i + .74)); // three moves, a short rest after each
     const cx = CARD.from + (CARD.to - CARD.from) * part.reduce((sum, x) => sum + glide(x), 0) / 3, lift = Math.max(...part.map(x => Math.sin(x * Math.PI)));
     cols.forEach((col, i) => { // the cards below make room while it is in their column
       const near = glide(span(1 - Math.abs(cx - CARD.from - 204 * (i + 1)) / 204, .1, .75));
-      col.setAttribute('transform', 'translate(0 ' + 98 * near + ')');
+      set(col, 'transform', 'translate(0 ' + 98 * near + ')');
     });
-    deal.setAttribute('transform', 'translate(' + cx + ' ' + (CARD.y - lift * 10) + ') rotate(' + lift * 2.5 + ' 93 44)');
+    set(deal, 'transform', 'translate(' + cx + ' ' + (CARD.y - lift * 10) + ') rotate(' + lift * 2.5 + ' 93 44)');
     const c = span(p, .5, .55), pop = c <= 0 ? 0 : 1 + Math.sin(c * Math.PI) * .45;
-    coin.setAttribute('transform', 'translate(178 6) scale(' + (c >= 1 ? 1 : pop * Math.min(1, c * 3)) + ')');
-    dealText.setAttribute('opacity', 1 - span(p, .7, .81));
+    set(coin, 'transform', 'translate(178 6) scale(' + (c >= 1 ? 1 : pop * Math.min(1, c * 3)) + ')');
+    set(dealText, 'opacity', 1 - span(p, .7, .81));
 
     // 2. the camera
     const top = H * (H < 560 ? .29 : .25), free = H - top;
@@ -2215,7 +2227,7 @@ if(helpCard){
     const near = { s: s1, x: clamp(cx + CARD.w / 2, vw, SW - vw), y: clamp(CARD.y + CARD.h / 2, vh, SH - vh) };
     const deep = { s: Math.max(W / 110, H / 46), x: CARD.to + CARD.w / 2, y: CARD.y + CARD.h / 2 };
     const v = p < .55 ? fly(far, near, glide(span(p, .03, .32))) : fly(near, deep, glide(span(p, .56, .93)));
-    world.setAttribute('transform', 'translate(' + (W / 2 - v.x * v.s) + ' ' + (H / 2 - v.y * v.s) + ') scale(' + v.s + ')');
+    set(world, 'transform', 'translate(' + (W / 2 - v.x * v.s) + ' ' + (H / 2 - v.y * v.s) + ') scale(' + v.s + ')');
 
     // 3. the words
     const i = span(p, .03, .13);
@@ -2231,9 +2243,9 @@ if(helpCard){
 
   // One scroll (or one swipe) is one step, however hard or soft it is:
   // laptop -> the sale is won -> inside -> the apps below, and the same three on the way back.
+  // (Phones are different: see goalNative.)
   // The stage stays pinned over a long stretch of page that soaks up the rest of each scroll.
   // The page is only moved along that stretch while the stage is pinned, so it can't be seen.
-  const coarse = window.matchMedia('(pointer: coarse)').matches; // phones and tablets
   // How long each part of the story plays, so that something is always moving, slowly:
   // at AT[i] of the story, DOWN[i] seconds have gone by (UP: on the way back). The same on laptops and phones.
   const AT = [0, .03, .33, .52, .56, .95, 1], DOWN = [0, .1, 1.25, 3.05, 3.2, 4.4, 4.5], UP = [0, .1, 1.4, 2.5, 2.6, 3.6, 3.7];
@@ -2257,16 +2269,25 @@ if(helpCard){
   const near = () => from > at.start - H * .35 && from < at.end + H * .35; // did this scroll begin at the stage?
   const pinnedNow = () => { const y = window.pageYOffset; return y > at.start + 1 && y < at.end - 1; };
   const park = () => put(at.start + (at.end - at.start) / 2); // unseen: the stage looks the same all along the stretch
+  // Phones: the page scrolls the normal way and is never held, moved or pulled back.
+  // Where the page is, and which way it goes, only decides which part of the story plays.
+  let turn = window.pageYOffset, way = 1;
+  function goalNative(){
+    const y = window.pageYOffset, f = (y - at.start) / (at.end - at.start);
+    if((y - turn) * way > 0) turn = y; else if(Math.abs(y - turn) > 24){ way = -way; turn = y; }
+    if(y < at.start - H || (window.zoomSnap && f <= 0)){ k = 0; now = 0; speed = 0; }
+    else if(y > at.end + H || (window.zoomSnap && f >= 1)){ k = 2; now = 1; speed = 0; }
+    else if(now < 0) k = f < .04 ? 0 : f < .55 ? 1 : 2;
+    else if(way > 0) k = Math.max(k, f > .55 ? 2 : f > .04 ? 1 : 0);
+    else k = Math.min(k, f < .16 ? 0 : f < .7 ? 1 : 2);
+    rush = now !== STOPS[k] && (way > 0 ? k === 2 && now < .56 : k === 0 && now > .56);
+    return STOPS[k];
+  }
   function goalStep(){
+    if(byFinger) return goalNative();
     const y = window.pageYOffset, all = at.end - at.start;
     if(y <= at.start + 1){ if(y < at.start - H * .5 || window.zoomSnap || now === 0 || now < 0){ k = 0; now = 0; speed = 0; } return STOPS[k]; }
     if(y >= at.end - 1){ if(y > at.end + H * .3 || window.zoomSnap || now === 1 || now < 0){ k = 2; now = 1; speed = 0; } return STOPS[k]; }
-    if(coarse){
-      if(by && !used && tDir && near()) step(tDir);
-      // only if a very long swipe is about to run off the stretch
-      if((tDir > 0 && k < 2 && y > at.end - all * .08) || (tDir < 0 && k > 0 && y < at.start + all * .08)) park();
-      return STOPS[k];
-    }
     if(by === 'touch' && !used && tDir && near()) step(tDir); // laptops with a touch screen
     if(by === 'wheel' && !used && near() && performance.now() - wLast < 300) step(wSign);
     if(!by){ const g = clamp((y - at.start) / all, 0, 1); k = g < .28 ? 0 : g < .78 ? 1 : 2; return g; } // dragging the scroll bar
@@ -2278,7 +2299,6 @@ if(helpCard){
   function step(dir){
     used = true;
     const moving = now !== STOPS[k] || !!speed;
-    if(coarse && !moving && (dir > 0 ? k === 2 : k === 0)) return; // the finger itself takes the page away
     if(dir > 0 ? k === 2 : k === 0){ if(moving) leave = dir; else out(dir); return; }
     k += dir; leave = 0; rush = moving;
     wake();
@@ -2290,24 +2310,12 @@ if(helpCard){
     else if(y < at.start + 2 && y > at.start - H * .6 && dir > 0) to = at.start + 4;
     if(to !== null) window.scrollTo({ top: to, behavior: 'smooth' });
   }
-  // Phones: once the swipe has died out and no finger is down, get ready for the next one
+  // Laptops with a touch screen: once the finger is off, get ready for the next swipe
   function ready(){
-    if(finger) return;
-    // between the stage and the apps box after a soft swipe: glide the rest of the way
-    const y = window.pageYOffset, apps = document.getElementById('setup').getBoundingClientRect().top + y - navHeight();
-    if(coarse && by === 'touch' && tDir && (tDir > 0 ? y > at.end + H * .12 && y < apps - 8 : y < apps - H * .12 && y > at.end + 2)){
-      window.scrollTo({ top: Math.round(tDir > 0 ? apps : at.end), behavior: 'smooth' }); tDir = 0; return;
-    }
-    if(!pinnedNow() || now !== STOPS[k] || speed) return;
-    if(k === 1) return park();
-    put(k ? at.end : at.start);
-    if(leave){
-      const to = leave > 0 ? document.getElementById('setup').getBoundingClientRect().top + window.pageYOffset - navHeight() : at.start - H * .6;
-      leave = 0; window.scrollTo({ top: Math.round(to), behavior: 'smooth' });
-    }
+    if(finger || !pinnedNow() || now !== STOPS[k] || speed) return;
+    if(k === 1) park(); else put(k ? at.end : at.start);
   }
-  if(coarse) window.addEventListener('scroll', () => { clearTimeout(quiet); quiet = setTimeout(ready, 130); }, { passive: true });
-  {
+  if(!byFinger){
     window.addEventListener('wheel', e => {
       if(e.ctrlKey || !e.deltaY) return;
       const t = e.timeStamp, d = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 33 : 1), s = Math.sign(e.deltaY), gap = t - wLast;
@@ -2367,19 +2375,19 @@ if(helpCard){
       else now = along(next, TIME, AT);
     }
     draw(now);
-      updateProgress();
+      if(!byFinger) updateProgress();
       const done = now === g && !speed;
       const end = now === STOPS[k] && !speed;
-      if(!end) still = 0; else if(!still){ still = performance.now(); rush = false; if(coarse){ clearTimeout(quiet); quiet = setTimeout(ready, 130); } }
-      if(end && leave && !coarse){ // one more scroll came while it was still moving: go on by itself
+      if(!end) still = 0; else if(!still){ still = performance.now(); rush = false; }
+      if(end && leave){ // one more scroll came while it was still moving: go on by itself
         const dir = leave, rest = window.appsRest && window.appsRest(); leave = 0;
         if(pinnedNow()){ out(dir); window.scrollTo({ top: dir > 0 && rest ? rest.start + 4 : at.start - H * .6, behavior: 'smooth' }); }
       }
-      if(!done || (leave && !coarse)) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; }
+      if(!done || leave) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; }
   }
   const wake = () => { if(!raf) raf = requestAnimationFrame(tick); };
   // The waiting part is not real page, so the progress line on top leaves it out
-  window.zoomWait = y => ({ size: at.wait, passed: y <= at.start ? 0 : y >= at.end ? at.wait : y - at.start - Math.max(0, now) * at.track });
+  window.zoomWait = y => byFinger ? { size: 0, passed: 0 } : ({ size: at.wait, passed: y <= at.start ? 0 : y >= at.end ? at.wait : y - at.start - Math.max(0, now) * at.track });
   window.addEventListener('scroll', wake, { passive: true });
   const refit = () => { size(); measure(); wake(); };
   new ResizeObserver(() => { size(); draw(Math.max(0, now)); refit(); }).observe(stage);
@@ -2395,7 +2403,7 @@ if(helpCard){
   if(!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // Laptops and desktops only. On a phone the finger moves the page itself, and holding
   // it back makes an iPhone shake and get stuck, so there the page simply scrolls.
-  if(window.matchMedia('(pointer: coarse)').matches) return;
+  if(byFinger) return;
   const stage = box.firstElementChild;
   box.classList.add('on');
   const at = { el: box, start: 0, end: 0 };
