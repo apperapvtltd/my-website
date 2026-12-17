@@ -2273,7 +2273,7 @@ const byFinger = window.matchMedia('(pointer: coarse)').matches || /Android|iPho
   const park = () => put(at.start + (at.end - at.start) / 2); // unseen: the stage looks the same all along the stretch
   // Phones: the page scrolls the normal way and is never held, moved or pulled back.
   // Where the page is, and which way it goes, only decides which part of the story plays.
-  let turn = window.pageYOffset, way = 1;
+  let turn = window.pageYOffset, way = 1, late = false;
   function goalNative(){
     const y = window.pageYOffset, f = (y - at.start) / (at.end - at.start);
     if((y - turn) * way > 0) turn = y; else if(Math.abs(y - turn) > 24){ way = -way; turn = y; }
@@ -2281,8 +2281,9 @@ const byFinger = window.matchMedia('(pointer: coarse)').matches || /Android|iPho
     else if(y > at.end + H || (window.zoomSnap && f >= 1)){ k = 2; now = 1; speed = 0; }
     else if(now < 0) k = f < .04 ? 0 : f < .55 ? 1 : 2;
     else if(way > 0) k = Math.max(k, f > .55 ? 2 : f > .04 ? 1 : 0);
-    else k = Math.min(k, f < .16 ? 0 : f < .7 ? 1 : 2);
+    else k = Math.min(k, f < .45 ? 0 : f < .96 ? 1 : 2); // the way down, mirrored
     rush = now !== STOPS[k] && (way > 0 ? k === 2 && now < .56 : k === 0 && now > .56);
+    late = now !== STOPS[k] && (way > 0 ? f > .9 : f < .1); // about to leave: finish in time
     return STOPS[k];
   }
   function goalStep(){
@@ -2368,7 +2369,7 @@ const byFinger = window.matchMedia('(pointer: coarse)').matches || /Android|iPho
     if(now < 0){ now = g; speed = 0; }
     else if(now !== g || speed){
       // follows the goal in seconds of story, softly at both ends; a little quicker if more scrolls came
-      const TIME = g > now ? DOWN : UP, a = along(now, AT, TIME), b = along(g, AT, TIME), top = leave ? 3 : rush ? 2.2 : 1;
+      const TIME = g > now ? DOWN : UP, a = along(now, AT, TIME), b = along(g, AT, TIME), top = leave || late ? 3 : rush ? 2.2 : 1;
       const w = 2 / LAG, x = w * dt, q = 1 / (1 + x + .48 * x * x + .235 * x * x * x);
       const gap = clamp(a - b, -top * LAG, top * LAG), to = a - gap, m = (speed + w * gap) * dt;
       speed = (speed - w * m) * q;
