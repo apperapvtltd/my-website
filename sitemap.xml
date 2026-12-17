@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.appera.in/</loc>
-    <lastmod>2026-12-17</lastmod>
-  </url>
+  <url><loc>https://www.appera.in/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.appera.in/industries</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.appera.in/it-company</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.appera.in/real-estate</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.appera.in/technology-institute</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.appera.in/manufacturing</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.appera.in/hospital</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.appera.in/trading</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.appera.in/construction</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.appera.in/retail</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.appera.in/crm</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://www.appera.in/erp</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>
