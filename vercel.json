@@ -144,6 +144,14 @@
     {
       "source": "/Team-Training",
       "destination": "/team-training"
+    },
+    {
+      "source": "/CRM-Training",
+      "destination": "/crm-training"
+    },
+    {
+      "source": "/Accounts-Training",
+      "destination": "/accounts-training"
     }
   ]
 }
