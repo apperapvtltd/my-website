@@ -1,3 +1,113 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/How-It-Works",
+      "destination": "/"
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/"
+    },
+    {
+      "source": "/Software",
+      "destination": "/"
+    },
+    {
+      "source": "/software",
+      "destination": "/"
+    },
+    {
+      "source": "/Training",
+      "destination": "/"
+    },
+    {
+      "source": "/training",
+      "destination": "/"
+    },
+    {
+      "source": "/Funding",
+      "destination": "/"
+    },
+    {
+      "source": "/funding",
+      "destination": "/"
+    },
+    {
+      "source": "/CallHR",
+      "destination": "/"
+    },
+    {
+      "source": "/callhr",
+      "destination": "/"
+    },
+    {
+      "source": "/Why-AppEra",
+      "destination": "/"
+    },
+    {
+      "source": "/why-appera",
+      "destination": "/"
+    },
+    {
+      "source": "/FAQ",
+      "destination": "/"
+    },
+    {
+      "source": "/faq",
+      "destination": "/"
+    },
+    {
+      "source": "/Contact",
+      "destination": "/"
+    },
+    {
+      "source": "/contact",
+      "destination": "/"
+    },
+    {
+      "source": "/Industries",
+      "destination": "/industries"
+    },
+    {
+      "source": "/IT-Company",
+      "destination": "/it-company"
+    },
+    {
+      "source": "/Real-Estate",
+      "destination": "/real-estate"
+    },
+    {
+      "source": "/Technology-Institute",
+      "destination": "/technology-institute"
+    },
+    {
+      "source": "/Manufacturing",
+      "destination": "/manufacturing"
+    },
+    {
+      "source": "/Hospital",
+      "destination": "/hospital"
+    },
+    {
+      "source": "/Trading",
+      "destination": "/trading"
+    },
+    {
+      "source": "/Construction",
+      "destination": "/construction"
+    },
+    {
+      "source": "/Retail",
+      "destination": "/retail"
+    },
+    {
+      "source": "/CRM",
+      "destination": "/crm"
+    },
+    {
+      "source": "/ERP",
+      "destination": "/erp"
+    }
+  ]
 }
