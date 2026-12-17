@@ -2224,48 +2224,122 @@ if(helpCard){
     head.style.opacity = h; head.style.transform = 'translateY(' + (1 - h) * 60 + 'px) scale(' + (.94 + .06 * h) + ')';
   }
 
-  // The page waits here until the visitor is really inside, however hard it is flicked.
-  // The stage stays pinned over a long stretch of page: a short TRACK that drives the zoom
-  // and a WAITING part where nothing moves on. Going down the waiting part comes after the
-  // track; once inside it is moved before the track, so going back up waits in the same way.
-  // The total length never changes, and every jump happens while the stage is pinned, so
-  // none of it can be seen. The zoom itself glides and never goes faster than DOWN / UP.
-  const LAG = .3, DOWN = .34, UP = .5, REST = 250, SHARE = 170 / 470; // SHARE: track part of the 470vh
-  let now = -1, speed = 0, last = 0, raf = 0, inside = false, doneAt = 0, lastY = window.pageYOffset;
+  // One scroll (or one swipe) is one step, however hard or soft it is:
+  // laptop -> the sale is won -> inside -> the apps below, and the same three on the way back.
+  // The stage stays pinned over a long stretch of page that soaks up the rest of each scroll.
+  // The page is only moved along that stretch while the stage is pinned, so it can't be seen.
+  const coarse = window.matchMedia('(pointer: coarse)').matches; // phones and tablets
+  const LAG = .3, DOWN = coarse ? .42 : .36, UP = .5, SHARE = 170 / 470; // SHARE: how much of the stretch counts in the progress line
+  let now = -1, speed = 0, last = 0, raf = 0;
   const at = { start: 0, track: 1, wait: 1, end: 1 };
   function measure(){
     const total = Math.max(2, box.offsetHeight - H), st = parseFloat(getComputedStyle(stage).top) || 0;
     at.start = Math.round(box.getBoundingClientRect().top + window.pageYOffset - st);
     at.track = Math.round(total * SHARE); at.wait = total - at.track; at.end = at.start + total;
   }
-  const zero = () => at.start + (inside ? at.wait : 0); // where the track begins right now
   function put(y){
     y = Math.round(y);
     if(Math.abs(y - window.pageYOffset) > 1) window.scrollTo({ top: y, behavior: 'instant' });
-    lastY = window.pageYOffset;
   }
-  function goal(){
-    let y = window.pageYOffset;
-    const dy = y - lastY; lastY = y;
-    // Off the stage: the zoom is simply before its start or after its end
-    if(y <= at.start){ if(y < at.start - H * .5 || window.zoomSnap || now === 0){ inside = false; now = 0; speed = 0; } return 0; }
-    if(y >= at.end){ if(y > at.end + H * .5 || window.zoomSnap || now === 1){ inside = true; now = 1; speed = 0; } return 1; }
-    if(now < 0) return clamp((y - zero()) / at.track, 0, 1);
-    let g = (y - zero()) / at.track;
-    // Turning round while the zoom is still catching up: answer at once, from where it is
-    if((dy < -1 && g > now + .02) || (dy > 1 && g < now - .02)){ put(zero() + now * at.track + dy); g = (window.pageYOffset - zero()) / at.track; }
-    // Still flicking: never let the waiting part run out
-    else if(!inside && y > at.start + at.track + at.wait * .5) put(at.start + at.track + 4);
-    else if(inside && y < at.start + at.wait * .5) put(at.start + at.wait - 4);
-    return clamp(g, 0, 1);
+  // ── One scroll, one step ──
+  const STOPS = [0, .56, 1], READ = .345, READ_MS = 750; // READ: a short stop on the way down, to read the first line
+  let k = 0, by = '', readAt = 0, rush = false, leave = 0, tY = 0, tDir = 0, finger = false, quiet = 0;
+  let wLast = 0, wSign = 0, avg = 0, peak = 0, low = 0, freshAt = 0, from = 0, used = false, still = 0, settling = 0;
+  const near = () => from > at.start - H * .35 && from < at.end + H * .35; // did this scroll begin at the stage?
+  const pinnedNow = () => { const y = window.pageYOffset; return y > at.start + 1 && y < at.end - 1; };
+  const park = () => put(at.start + (at.end - at.start) / 2); // unseen: the stage looks the same all along the stretch
+  function goalStep(){
+    const y = window.pageYOffset, all = at.end - at.start;
+    if(y <= at.start + 1){ if(y < at.start - H * .5 || window.zoomSnap || now === 0 || now < 0){ k = 0; now = 0; speed = 0; } return STOPS[k]; }
+    if(y >= at.end - 1){ if(y > at.end + H * .3 || window.zoomSnap || now === 1 || now < 0){ k = 2; now = 1; speed = 0; } return STOPS[k]; }
+    if(coarse){
+      if(by && !used && tDir && near()) step(tDir);
+      // only if a very long swipe is about to run off the stretch
+      if((tDir > 0 && k < 2 && y > at.end - all * .08) || (tDir < 0 && k > 0 && y < at.start + all * .08)) park();
+      return readAt ? READ : STOPS[k];
+    }
+    if(by === 'touch' && !used && tDir && near()) step(tDir); // laptops with a touch screen
+    if(by === 'wheel' && !used && near() && performance.now() - wLast < 300) step(wSign);
+    if(!by){ const g = clamp((y - at.start) / all, 0, 1); k = g < .28 ? 0 : g < .78 ? 1 : 2; return g; } // dragging the scroll bar
+    if(y < at.start + all * .25 || y > at.end - all * .25) park();
+    return readAt ? READ : STOPS[k];
+  }
+  // Leave the stage with this same scroll; settle() below finishes the way if the scroll is a small one
+  function out(dir){ still = 0; put(dir > 0 ? at.end : at.start); }
+  function step(dir){
+    used = true;
+    const moving = now !== STOPS[k] || !!speed;
+    if(coarse && (dir > 0 ? k === 2 : k === 0)) return; // the finger itself takes the page away
+    if(dir > 0 ? k === 2 : k === 0){ if(moving) leave = dir; else out(dir); return; }
+    k += dir; leave = 0; rush = moving;
+    readAt = dir > 0 && k === 1 && !moving ? -1 : 0; // -1: on the way to the reading stop
+    wake();
+  }
+  function settle(){
+    const y = window.pageYOffset, rest = window.appsRest && window.appsRest(), dir = wSign;
+    let to = null;
+    if(rest && y >= at.end - 1 && y < rest.start + 2) to = dir > 0 ? rest.start + 4 : at.end - 4;
+    else if(y < at.start + 2 && y > at.start - H * .35 && dir > 0) to = at.start + 4;
+    if(to !== null) window.scrollTo({ top: to, behavior: 'smooth' });
+  }
+  // Phones: once the swipe has died out and no finger is down, get ready for the next one
+  function ready(){
+    if(finger || !pinnedNow() || now !== STOPS[k] || speed) return;
+    if(k === 1) park(); else put(k ? at.end : at.start);
+  }
+  if(coarse) window.addEventListener('scroll', () => { clearTimeout(quiet); quiet = setTimeout(ready, 130); }, { passive: true });
+  {
+    window.addEventListener('wheel', e => {
+      if(e.ctrlKey || !e.deltaY) return;
+      const t = performance.now(), d = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 33 : 1), s = Math.sign(e.deltaY), gap = t - wLast;
+      by = 'wheel'; wLast = t;
+      avg = gap > 160 ? d : avg * .6 + d * .4;
+      // A new scroll: after a pause, the other way, or a fresh push while the old one is dying out
+      const fresh = gap > 160 || s !== wSign || (t - freshAt > 260 && low < peak * .5 && avg > low * 1.8 + 8);
+      wSign = s;
+      if(fresh){ peak = low = avg = d; freshAt = t; from = window.pageYOffset; used = false; }
+      else if(avg >= peak){ peak = low = avg; } else low = Math.min(low, avg);
+      clearTimeout(settling); settling = setTimeout(settle, 150);
+      const y = window.pageYOffset;
+      // Standing right at the edge of the stage: this scroll already counts
+      if(!pinnedNow() && !used && (s > 0 ? Math.abs(y - at.start) < 3 : Math.abs(y - at.end) < 3)) park();
+      if(!pinnedNow()) return;
+      if(!used && near()) step(s);
+      // Someone who keeps turning the wheel without a pause is taken along too
+      else if(still && t - still > 450 && t - freshAt > 900 && low > peak * .7){ still = 0; step(s); }
+    }, { passive: true });
+    window.addEventListener('touchstart', e => {
+      by = 'touch'; ready(); finger = true; tY = e.touches[0].clientY; tDir = 0; used = false; from = window.pageYOffset;
+    }, { passive: true });
+    window.addEventListener('touchmove', e => {
+      const d = tY - e.touches[0].clientY;
+      if(tDir || Math.abs(d) < 10) return;
+      tDir = Math.sign(d);
+      if(pinnedNow() && !used) step(tDir);
+    }, { passive: true });
+    const lift = () => { finger = false; clearTimeout(quiet); quiet = setTimeout(ready, 130); };
+    window.addEventListener('touchend', lift, { passive: true });
+    window.addEventListener('touchcancel', lift, { passive: true });
+    window.addEventListener('pointerdown', e => { if(e.pointerType === 'mouse') by = ''; }, { passive: true });
+    window.addEventListener('keydown', e => {
+      const fwd = e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey), back = e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey);
+      if((!fwd && !back) || (e.target.closest && e.target.closest('input,textarea,select,[role="menu"]')) || (e.key === ' ' && e.target.closest && e.target.closest('a,button'))) return;
+      by = 'key'; wSign = fwd ? 1 : -1;
+      const y = window.pageYOffset;
+      if(y < at.start - 2 || y > at.end + 2) return;
+      if(e.repeat && !still){ e.preventDefault(); return; }
+      if(fwd ? k < 2 : k > 0){ e.preventDefault(); if(!pinnedNow()) park(); }
+      if(now === STOPS[k] && !speed && (fwd ? k === 2 : k === 0)){ e.preventDefault(); leave = wSign; if(!pinnedNow()) park(); wake(); return; }
+      step(wSign);
+    });
   }
   function tick(t){
-    const g = goal(), dt = last ? clamp((t - last) / 1000, .001, .05) : 1 / 60;
+    const g = goalStep(), dt = last ? clamp((t - last) / 1000, .001, .05) : 1 / 60;
     last = t; window.zoomSnap = false;
-    if(now < 0){ now = g; speed = 0; inside = g === 1; }
+    if(now < 0){ now = g; speed = 0; }
     else if(now !== g || speed){
       // critically damped follow with a speed limit
-      const top = g > now ? DOWN : UP;
+      const top = (g > now ? DOWN : UP) * (rush ? 2.3 : 1);
       const w = 2 / LAG, x = w * dt, k = 1 / (1 + x + .48 * x * x + .235 * x * x * x);
       const gap = clamp(now - g, -top * LAG, top * LAG), to = now - gap, m = (speed + w * gap) * dt;
       speed = (speed - w * m) * k;
@@ -2275,20 +2349,21 @@ if(helpCard){
       if(Math.abs(g - now) < .0004 && Math.abs(speed) < .004){ now = g; speed = 0; }
     }
     draw(now);
-    // Arrived at the far side: after a short rest, let the page go on from there
-    const arrived = (now === 1 && !inside) || (now === 0 && inside);
-    if(!arrived) doneAt = 0;
-    else if(!doneAt) doneAt = t;
-    else if(t - doneAt > REST){
-      const y = window.pageYOffset, pinned = y > at.start && y < at.end;
-      inside = !inside; doneAt = 0;
-      if(pinned) put(inside ? at.end : at.start);
-    }
-    if(now !== g || speed || arrived) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; }
+      updateProgress();
+      const done = now === g && !speed;
+      if(done && readAt === -1) readAt = t;
+      if(readAt > 0 && t - readAt > READ_MS) readAt = 0;
+      const end = now === STOPS[k] && !speed;
+      if(!end) still = 0; else if(!still){ still = performance.now(); rush = false; if(coarse){ clearTimeout(quiet); quiet = setTimeout(ready, 130); } }
+      if(end && leave){ // one more scroll came while it was still moving: go on by itself
+        const dir = leave, rest = window.appsRest && window.appsRest(); leave = 0;
+        if(pinnedNow()){ out(dir); window.scrollTo({ top: dir > 0 && rest ? rest.start + 4 : at.start - H * .6, behavior: 'smooth' }); }
+      }
+      if(!done || readAt || leave) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; }
   }
   const wake = () => { if(!raf) raf = requestAnimationFrame(tick); };
   // The waiting part is not real page, so the progress line on top leaves it out
-  window.zoomWait = y => ({ size: at.wait, passed: clamp(y - (at.start + (inside ? 0 : at.track)), 0, at.wait) });
+  window.zoomWait = y => ({ size: at.wait, passed: y <= at.start ? 0 : y >= at.end ? at.wait : y - at.start - Math.max(0, now) * at.track });
   window.addEventListener('scroll', wake, { passive: true });
   const refit = () => { size(); measure(); wake(); };
   new ResizeObserver(() => { size(); draw(Math.max(0, now)); refit(); }).observe(stage);
@@ -2340,9 +2415,9 @@ if(helpCard){
     by = 'wheel'; last = t;
     avg = gap > 160 ? d : avg * .6 + d * .4;
     // A new scroll: after a pause, the other way, or a fresh push while the old one is dying out
-    const fresh = gap > 160 || s !== sign || (low < peak * .6 && avg > low * 1.7 + 8);
+    const fresh = gap > 160 || s !== sign || (low < peak * .5 && avg > low * 1.8 + 8);
     sign = s;
-    if(fresh){ peak = low = avg = d; sliding = false; } else { peak = Math.max(peak, avg); low = Math.min(low, avg); }
+    if(fresh){ peak = low = avg = d; sliding = false; } else if(avg >= peak){ peak = low = avg; } else low = Math.min(low, avg);
     if(!pinned() || !held) return;
     // Someone who simply keeps turning the wheel is never stuck here
     const on = t - held, steady = on > 1300 && low > peak * .7, late = on > 2600 && d > 4;
