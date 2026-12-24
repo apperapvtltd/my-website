@@ -35,7 +35,7 @@
   document.head.append(css);
 
   const el = (tag, cls) => Object.assign(document.createElement(tag), { className: cls });
-  const cv = el('canvas', 'appy-c'), bub = el('span', 'appy-b'), spk = el('button', 'appy-s'), zz = el('span', 'appy-z');
+  let cv = el('canvas', 'appy-c'); const bub = el('span', 'appy-b'), spk = el('button', 'appy-s'), zz = el('span', 'appy-z');
   cv.setAttribute('aria-hidden', 'true'); zz.setAttribute('aria-hidden', 'true');
   bub.setAttribute('aria-hidden', 'true');
   bub.innerHTML = '<span>Hey! I’m <b>Appy!</b></span>';
@@ -69,7 +69,6 @@
   // ---- drawing: each clip holds the picture on top and its see-through mask below
   cv.width = VW; cv.height = VH;
   const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
-  if (!gl) return;
   const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
   const setup = () => {
     const pr = gl.createProgram();
@@ -81,18 +80,62 @@
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
   };
-  setup(); cv.addEventListener('webglcontextlost', e => e.preventDefault()); cv.addEventListener('webglcontextrestored', setup);
-  const paint = v => { if (v.readyState < 2) return; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  // Two ways to show him. Computers play small video clips. Phones and tablets use sheets of pictures, because a phone may refuse
+  // to start a video by itself (Low Power Mode, data saver). A computer where a clip will not start switches to the pictures too.
+  let sheets = !gl || matchMedia('(pointer:coarse),(max-width:767px)').matches;
+  if (gl && !sheets) { setup(); cv.addEventListener('webglcontextlost', () => { sheets = true; run++; }); }
+  let shown = null; const seenHim = new Promise(r => shown = r);              // settles once he is really on the screen
+  const paint = v => { if (v.readyState < 2) return false; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); shown(); return true; };
 
   const clips = {};
   const clip = (name, loop) => clips[name] || (clips[name] = Object.assign(document.createElement('video'), { src: here + 'appy-' + name + '.mp4?v=4', muted: true, playsInline: true, loop: !!loop, preload: 'auto' }));
   let cur = null, run = 0, awake = true;
   const pause = ms => new Promise(r => setTimeout(r, ms));
-  // plays a clip once (or round and round); gives 'end', 'cut' if something else took over, 'blocked' if the browser refused
-  function play(name, { loop = false, began } = {}) {
+  // plays one move; gives 'end', or 'cut' if something else took over
+  async function play(name, opt = {}) {
+    if (!sheets) { const r = await playClip(name, opt); if (r !== 'blocked' && !(r === 'cut' && sheets && !asked)) return r; sheets = true; }
+    return playSheet(name, opt);
+  }
+  // ---- the pictures: [how many, per row, left, top, width, height] on a 341 x 240 stage, 20 a second
+  const SHEET = { sleep: [22, 6, 41, 146, 138, 86], rise: [50, 8, 12, 0, 319, 234], hi: [40, 8, 95, 31, 241, 203], back: [50, 8, 12, 0, 315, 234] };
+  const pics = {}; let pen = null;
+  const pic = name => pics[name] || (pics[name] = (async () => {
+    for (let wait = 500; ; wait = Math.min(wait * 2, 8000)) {                  // a weak signal: keep trying
+      const im = new Image(); im.src = here + 'appy-' + name + '.webp?v=1';
+      if (await new Promise(r => { im.onload = () => r(true); im.onerror = () => r(false); })) { if (im.decode) await im.decode().catch(() => { }); return im; }
+      await pause(wait);
+    }
+  })());
+  function draw(im, name, f) {
+    if (!pen) {
+      if (cur) { cur.pause(); cur = null; }
+      const c = el('canvas', 'appy-c'); c.width = 341; c.height = 240; c.style.cssText = cv.style.cssText; c.setAttribute('aria-hidden', 'true');
+      if (cv.parentNode) cv.replaceWith(c); cv = c; pen = c.getContext('2d');
+    }
+    const [, per, x, y, w, h] = SHEET[name];
+    pen.clearRect(0, 0, 341, 240); pen.drawImage(im, f % per * w, Math.floor(f / per) * h, w, h, x, y, w, h); shown();
+  }
+  async function playSheet(name, { began } = {}) {
+    const me = ++run, im = await pic(name); if (me !== run) return 'cut';
+    const n = SHEET[name][0]; let t = 0, was = performance.now(), last = 0;
+    draw(im, name, 0); if (began) began({ currentTime: 0 });
+    return new Promise(done => {
+      const step = () => {
+        if (me !== run) return done('cut');
+        const now = performance.now(); if (awake) t += Math.min(now - was, 250); was = now;
+        const f = Math.floor(t / 50); if (f >= n) return done('end');
+        if (f !== last) draw(im, name, last = f);
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  // ---- the video clips; 'blocked' if the browser refused or nothing came
+  function playClip(name, { loop = false, began } = {}) {
     const me = ++run, v = clip(name, loop), old = cur;
     v.currentTime = 0; cur = v;
     return new Promise(async done => {
+      let drawn = false, held = 0; const dog = setInterval(() => { if (drawn || me !== run) clearInterval(dog); else if (awake && ++held > 8) { clearInterval(dog); done('blocked'); } }, 500);   // nothing on screen after four seconds
       for (; ;) {                                                              // a browser may interrupt a clip for a moment (another window on top, power saving): try again
         try { await v.play(); break; } catch (e) {
           if (me !== run) return done('cut');
@@ -105,7 +148,7 @@
       let last = -1, nudged = 0;
       const step = () => {
         if (me !== run) return done('cut');
-        if (v.currentTime !== last && !v.seeking) { last = v.currentTime; paint(v); }
+        if (v.currentTime !== last && !v.seeking) { last = v.currentTime; if (paint(v)) drawn = true; }
         if (v.ended) { paint(v); return done('end'); }
         if (v.paused && awake && performance.now() - nudged > 400) { nudged = performance.now(); v.play().catch(() => { }); }   // stopped from outside: carry on
         requestAnimationFrame(step);
@@ -141,25 +184,24 @@
     ac.decodeAudioData(raw, b => { sound = b; first(); }, () => { });
     const wake = () => ac.state === 'running' ? first() : ac.resume().then(first, () => { });
     ['pointerup', 'touchend', 'click', 'keydown'].forEach(n => addEventListener(n, wake, true));
-    await pause(250);
+    await pause(250); await seenHim;
     if (ac.state !== 'running') { locked = true; placeUI(); spk.classList.add('on', 'wait'); }   // sound is still held back: show the speaker, crossed out, from the start
   }
   // one round is about eight seconds: sleep 1.1, wake and walk out 2.5, say hi 2, walk back and lie down 2.5
   async function life() {
     for (let straight = false, bye = 0; ;) {
       if (!straight) {
-        zz.style.opacity = 1; const nap = await play('sleep'); zz.style.opacity = 0;
-        const up = nap === 'end' ? await play('rise') : nap;
-        if (up === 'blocked') return standing();
+        const nap = await play('sleep', { began: () => { zz.style.opacity = 1; } }); zz.style.opacity = 0;
+        if (nap === 'end') await play('rise');
       }
       do {                                                                     // a press on the speaker brings him straight here, any time
         const loud = asked; asked = false; clearTimeout(bye); placeUI(); bub.classList.add('on');
-        if (await play('hi', { began: v => { cv.style.opacity = 1; speak(v, loud); } }) === 'blocked') return standing();
+        await play('hi', { began: v => { cv.style.opacity = 1; speak(v, loud); } });
         spk.classList.remove('say');
       } while (asked);
       if (sound && (said >= ALOUD || ac.state !== 'running')) spk.classList.add('on');
       bye = setTimeout(() => asked || bub.classList.remove('on'), 450);
-      if (await play('back') === 'blocked') return standing();
+      await play('back');
       straight = asked;
     }
   }
@@ -172,21 +214,19 @@
     if (typeof gtag === 'function') gtag('event', 'appy_sound_click', { page: location.pathname });   // counted in Google Analytics
     if (ac && ac.state !== 'running') ac.resume().then(greet, () => { }); else greet();
   });
-  function standing() {                    // calm version (reduced motion, or battery saver stopped the clips): just Appy, standing
-    run++; zz.style.opacity = 0; placeUI(); bub.classList.add('on');
-    const v = clip('idle'), first = () => { v.addEventListener('seeked', () => paint(v), { once: true }); v.currentTime = .01; };
-    v.readyState >= 2 ? first() : v.addEventListener('loadeddata', first, { once: true });
+  async function standing() {              // calm version for visitors who ask for less motion: just Appy, standing
+    placeUI(); draw(await pic('hi'), 'hi', 39); bub.classList.add('on');
   }
   async function start() {
     h1.append(cv, zz, bub, spk); zz.style.opacity = 0;
     if (document.fonts) await document.fonts.ready;
     measure(); addEventListener('resize', () => { measure(); placeUI(); });
     if (document.fonts) document.fonts.addEventListener('loadingdone', () => { measure(); placeUI(); });
-    let seen = true; const upd = () => { awake = seen && !document.hidden; if (cur && !still) awake ? cur.paused && !cur.ended && cur.play().catch(() => { }) : (cur.pause(), hush()); };
+    let seen = true; const upd = () => { awake = seen && !document.hidden; if (cur && !still) awake ? cur.paused && !cur.ended && cur.play().catch(() => { }) : cur.pause(); if (!awake) hush(); };
     new IntersectionObserver(e => { seen = e[0].isIntersecting; upd(); }).observe(h1); document.addEventListener('visibilitychange', upd);
     if (still) return standing();
     voiceSetup().catch(() => { }); life();
-    setTimeout(() => ['rise', 'hi', 'back'].forEach(n => clip(n)), 400);
+    setTimeout(() => ['rise', 'hi', 'back'].forEach(n => sheets ? pic(n) : clip(n)), 400);
   }
   const go = () => (self.requestIdleCallback || setTimeout)(() => start().catch(() => { }), { timeout: 1500 });
   document.readyState === 'complete' ? go() : addEventListener('load', go);
