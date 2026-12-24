@@ -18,10 +18,14 @@
 .appy-b b{color:#1D4ED8;font-weight:700}
 .appy-s{position:absolute;left:0;top:0;z-index:4;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;color:#1D4ED8;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s;-webkit-tap-highlight-color:transparent}
 .appy-s.on{opacity:1;visibility:visible}
-.appy-s svg{display:block;width:clamp(28px,2.4vw,34px);height:clamp(28px,2.4vw,34px);margin:auto;padding:.4rem;border:1px solid #CBD5EB;border-radius:50%;background:#fff;box-shadow:0 6px 14px -8px rgba(13,13,20,.35);transition:background .2s,color .2s}
+.appy-s svg{display:block;width:clamp(28px,2.4vw,34px);height:clamp(28px,2.4vw,34px);margin:auto;padding:.3rem;border:1px solid #CBD5EB;border-radius:50%;background:#fff;box-shadow:0 6px 14px -8px rgba(13,13,20,.35);transition:background .2s,color .2s}
+.appy-s .cut,.appy-s .cut0{stroke-dasharray:21;stroke-dashoffset:21;opacity:0;transition:stroke-dashoffset .3s ease-out,opacity .1s .25s}
+.appy-s .cut0{stroke:#fff;stroke-width:5.500}
+.appy-s.wait .cut,.appy-s.wait .cut0{stroke-dashoffset:0;opacity:1}
 .appy-s.wait svg{animation:appys 1.6s ease-out infinite}
 @keyframes appys{0%{box-shadow:0 0 0 0 rgba(29,78,216,.45)}75%,100%{box-shadow:0 0 0 .8em rgba(29,78,216,0)}}
-.appy-s:hover svg,.appy-s.say svg{background:#1D4ED8;color:#fff}
+.appy-s.say svg{background:#1D4ED8;color:#fff}
+@media (hover:hover){.appy-s:hover svg{background:#1D4ED8;color:#fff}.appy-s:hover .cut0{stroke:#1D4ED8}}
 .appy-s:focus-visible{outline:none}.appy-s:focus-visible svg{outline:3px solid #1D4ED8;outline-offset:2px}
 .appy-c{transition:opacity .14s}
 .appy-z{position:absolute;left:0;top:0;z-index:2;pointer-events:none;font:700 1em Inter,system-ui,sans-serif;letter-spacing:0;color:#1D4ED8;transition:opacity .3s}
@@ -36,7 +40,7 @@
   bub.setAttribute('aria-hidden', 'true');
   bub.innerHTML = '<span>Hey! I’m <b>Appy!</b></span>';
   spk.type = 'button'; spk.title = 'Hear Appy'; spk.setAttribute('aria-label', 'Hear Appy say hello');
-  spk.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.500h3l4-3.500v12l-4-3.500H3z" fill="currentColor"/><path d="M13 7.200a4 4 0 0 1 0 5.600M15.500 5a7 7 0 0 1 0 10"/></svg>';
+  spk.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.500h3l4-3.500v12l-4-3.500H3z" fill="currentColor"/><path d="M13 7.200a4 4 0 0 1 0 5.600M15.500 5a7 7 0 0 1 0 10"/><path class="cut0" d="M3.200 2.200l13.600 15.600"/><path class="cut" d="M3.200 2.200l13.600 15.600"/></svg>';
   zz.innerHTML = '<i>z</i><i>z</i><i>z</i>';
   // ---- where is the word? everything is measured from the live text, so it fits any screen
   const VW = 568, VH = 400, LINE = 384, ART = .96, SIZE = .18 / 77;   // clip size, the row his feet stand on, scale
@@ -138,7 +142,7 @@
     const wake = () => ac.state === 'running' ? first() : ac.resume().then(first, () => { });
     ['pointerup', 'touchend', 'click', 'keydown'].forEach(n => addEventListener(n, wake, true));
     await pause(250);
-    if (ac.state !== 'running') { locked = true; placeUI(); spk.classList.add('on', 'wait'); }   // sound is still held back: show the speaker from the start
+    if (ac.state !== 'running') { locked = true; placeUI(); spk.classList.add('on', 'wait'); }   // sound is still held back: show the speaker, crossed out, from the start
   }
   // one round is about eight seconds: sleep 1.1, wake and walk out 2.5, say hi 2, walk back and lie down 2.5
   async function life() {
@@ -164,7 +168,10 @@
     asked = true; hush(); cv.style.opacity = 0;
     setTimeout(() => asked && run++, 140);
   }
-  spk.addEventListener('click', () => { if (ac && ac.state !== 'running') ac.resume().then(greet, () => { }); else greet(); });
+  spk.addEventListener('click', () => {
+    if (typeof gtag === 'function') gtag('event', 'appy_sound_click', { page: location.pathname });   // counted in Google Analytics
+    if (ac && ac.state !== 'running') ac.resume().then(greet, () => { }); else greet();
+  });
   function standing() {                    // calm version (reduced motion, or battery saver stopped the clips): just Appy, standing
     run++; zz.style.opacity = 0; placeUI(); bub.classList.add('on');
     const v = clip('idle'), first = () => { v.addEventListener('seeked', () => paint(v), { once: true }); v.currentTime = .01; };
