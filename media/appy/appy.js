@@ -1,6 +1,6 @@
 /* Appy lives on the word "Startups." in the home page heading.
    He sleeps behind it, wakes, hops up, walks out, says hi, walks back and sleeps again, on his own, for as long as the page is open.
-   Browsers keep a page silent until the visitor has clicked, tapped or pressed a key once anywhere on it. From then on he speaks the first two times, and after that
+   Browsers keep a page silent until the visitor has clicked, tapped or pressed a key once anywhere on it. He speaks on that very first touch, and once more by himself; after that
    only when the visitor presses the small speaker beside him. The voice needs appy-voice.mp3 and data-voice="on" on the script tag.
    Voice made with Pocket TTS by Kyutai (CC BY 4.0) from a Kokoro voice (Apache 2.0), then edited. */
 (() => {
@@ -19,6 +19,8 @@
 .appy-s{position:absolute;left:0;top:0;z-index:4;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;color:#1D4ED8;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s;-webkit-tap-highlight-color:transparent}
 .appy-s.on{opacity:1;visibility:visible}
 .appy-s svg{display:block;width:clamp(28px,2.4vw,34px);height:clamp(28px,2.4vw,34px);margin:auto;padding:.4rem;border:1px solid #CBD5EB;border-radius:50%;background:#fff;box-shadow:0 6px 14px -8px rgba(13,13,20,.35);transition:background .2s,color .2s}
+.appy-s.wait svg{animation:appys 1.6s ease-out infinite}
+@keyframes appys{0%{box-shadow:0 0 0 0 rgba(29,78,216,.45)}75%,100%{box-shadow:0 0 0 .8em rgba(29,78,216,0)}}
 .appy-s:hover svg,.appy-s.say svg{background:#1D4ED8;color:#fff}
 .appy-s:focus-visible{outline:none}.appy-s:focus-visible svg{outline:3px solid #1D4ED8;outline-offset:2px}
 .appy-c{transition:opacity .14s}
@@ -125,13 +127,18 @@
     ac = new Ctx();                                                            // already running where the browser allows sound at once
     const got = await fetch(here + 'appy-voice.mp3?v=3'); if (!got.ok) return;
     const raw = await got.arrayBuffer();
-    ac.decodeAudioData(raw, b => sound = b, () => { });
-    const evs = ['click', 'touchend', 'keydown'];
-    const wake = () => ac.resume().then(() => {
-      if (ac.state !== 'running') return;
-      evs.forEach(n => removeEventListener(n, wake, true));
-    }, () => { });
-    evs.forEach(n => addEventListener(n, wake, true));
+    // the first touch anywhere lets the browser play sound: he says hello right then
+    const first = () => {
+      if (ac.state !== 'running' || !sound) return;
+      spk.classList.remove('wait');
+      if (locked && !said && awake) { locked = false; greet(); }
+    };
+    let locked = false;
+    ac.decodeAudioData(raw, b => { sound = b; first(); }, () => { });
+    const wake = () => ac.state === 'running' ? first() : ac.resume().then(first, () => { });
+    ['pointerup', 'touchend', 'click', 'keydown'].forEach(n => addEventListener(n, wake, true));
+    await pause(250);
+    if (ac.state !== 'running') { locked = true; placeUI(); spk.classList.add('on', 'wait'); }   // sound is still held back: show the speaker from the start
   }
   // one round is about eight seconds: sleep 1.1, wake and walk out 2.5, say hi 2, walk back and lie down 2.5
   async function life() {
@@ -152,11 +159,12 @@
       straight = asked;
     }
   }
-  spk.addEventListener('click', () => {
+  function greet() {                       // stop whatever he is doing and say hello now
     if (asked) return;
-    asked = true; hush(); cv.style.opacity = 0; if (ac) ac.resume();
+    asked = true; hush(); cv.style.opacity = 0;
     setTimeout(() => asked && run++, 140);
-  });
+  }
+  spk.addEventListener('click', () => { if (ac && ac.state !== 'running') ac.resume().then(greet, () => { }); else greet(); });
   function standing() {                    // calm version (reduced motion, or battery saver stopped the clips): just Appy, standing
     run++; zz.style.opacity = 0; placeUI(); bub.classList.add('on');
     const v = clip('idle'), first = () => { v.addEventListener('seeked', () => paint(v), { once: true }); v.currentTime = .01; };
