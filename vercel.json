@@ -118,6 +118,10 @@
       "destination": "/workflow-automation"
     },
     {
+      "source": "/AI-Agents-For-Business",
+      "destination": "/ai-agents-for-business"
+    },
+    {
       "source": "/AI-Assistants",
       "destination": "/ai-assistants"
     },

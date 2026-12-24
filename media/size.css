@@ -1,0 +1,50 @@
+/* One place that sets how big everything looks, on every page. Loaded after each page's own styles. */
+:root{--container:1344px}
+@media(min-width:1101px){
+:root{--nav-h:73px}
+.nav-inner{height:72px;gap:28px}.nav-link{font-size:15px;padding:9px 11px}.nav-links{gap:2px}
+.brand-mark{width:42px;height:37px}.nav-logo{font-size:22px}
+.nav-cta-wrap .btn{padding:11px 18px;font-size:15px}
+.btn-lg,.hero-ctas .btn-lg{padding:14px 26px;font-size:16px}
+.hero{padding:64px 0 80px}
+.hero-headline{font-size:clamp(2.5rem,3.55vw,3.5rem);margin-bottom:24px}
+.hero-tag{font-size:14.5px;padding:8px 16px;margin-bottom:24px}
+.hero .hero-sub{font-size:clamp(1rem,1.2vw,1.15rem);margin-bottom:28px}
+.hero-card{zoom:.88}
+.section{padding:80px 0}
+.section-title{font-size:clamp(1.8rem,2.7vw,2.5rem)}.section-sub{font-size:1.06rem}
+.zoom .section-title{font-size:clamp(2rem,3.8vw,3.4rem)}.zoom-intro b{font-size:clamp(1.8rem,min(3.6vw,6.4vh),3.2rem)}
+.call-title{font-size:clamp(2.2rem,3.6vw,3.3rem)}
+.c-hero h1{font-size:clamp(2.1rem,3.3vw,3.2rem)}
+.faq-q{font-size:16.5px;padding:16px 20px}.faq-a-inner{font-size:15.5px}
+.footer-about{font-size:15.5px}.footer-h{font-size:15px}.footer-col a,.footer-col li>span{font-size:14.5px}
+.wa-float{height:52px;min-width:52px;padding:0 12px}.wa-float svg{flex-basis:27px;width:27px;height:27px}
+/* AI agents page */
+#main .a-top .container{min-height:min(600px,calc(100vh - 73px))}#main .a-top h1{font-size:clamp(2.4rem,4.1vw,4rem)}#main .a-scene{max-width:590px}
+#main .ag h2{font-size:clamp(1.8rem,2.8vw,2.6rem)}#main .ag .lead{font-size:1.1rem}
+#main .a-prob,#main .a-duo,#main .a-use,#main .a-how{padding:76px 0}#main .a-hg{max-width:1080px}#main .a-st button{padding:10px 14px}#main .a-st b{font-size:19px}#main .a-st small{font-size:15px}#main .a-st i{width:40px;height:40px;font-size:17px}#main .a-ps{max-width:1120px;margin:0 auto}#main .a-ps h3{font-size:1.15rem}#main .a-ps p{font-size:15.5px}
+#main .a-ds,#main .a-us{max-width:920px}#main .a-ds div{font-size:1.2rem;padding:18px 24px}#main .a-us div{padding:34px 30px}#main .a-us b{font-size:2rem}#main .a-us span{font-size:16px}#main .a-end{padding-top:76px}#main .a-end img{width:230px}
+}
+@media(min-width:1101px) and (max-width:1280px){.nav-inner{gap:14px}.nav-links{gap:0}.nav-link{padding:9px 6px;font-size:14px;gap:3px}.nav-cta-wrap .btn{padding:10px 13px;font-size:14px}}
+@media(max-width:840px){
+:root{--nav-h:59px;--gutter:20px}
+.nav-inner{height:58px}.brand-mark{width:36px;height:32px}.nav-logo{font-size:20px}.mob-btn#mobToggle i{font-size:14.5px}.mob-btn#mobToggle svg{width:23px;height:23px}
+.btn-lg,.hero-ctas .btn-lg,.hero-copy .hero-ctas .btn{padding:13px 20px;font-size:15px}
+.hero{padding:32px 0 44px}
+.hero-headline{font-size:clamp(1.6rem,7.2vw,2.5rem);margin-bottom:16px}
+p.hero-tag{font-size:12.5px;padding:7px 14px 7px 12px;margin-bottom:18px}
+.hero-sub,.hero .hero-sub{font-size:15px;margin-bottom:22px}
+.hero-card{zoom:.9}
+.section{padding:44px 0}.section-header{margin-bottom:26px}
+.section-title{font-size:clamp(1.4rem,6.6vw,1.9rem)}.section-sub{font-size:15px}.section-eyebrow{font-size:12px;padding:6px 12px}
+.zoom .section-title{font-size:clamp(1.5rem,7vw,2.1rem)}.call-title{font-size:clamp(1.7rem,8vw,2.3rem)}
+.c-hero h1{font-size:clamp(1.6rem,7.2vw,2.3rem)}
+.faq-q{font-size:15.5px;padding:14px 16px}.faq-a-inner{font-size:14.5px;padding:0 16px 16px}
+.footer-about{font-size:15px}.footer-h{font-size:14.5px}.footer-col a,.footer-col li>span{font-size:14px}
+.mt button{padding:0 1px 3px}.mt svg{width:28px;height:28px}.mt b{font-size:clamp(10.5px,2.95vw,12.5px)}body{padding-bottom:54px}
+.mt-p:not([hidden]){bottom:52px}
+.wa-float{height:48px;min-width:48px;padding:0 10px}.wa-float svg{flex-basis:25px;width:25px;height:25px}.qs-widget{bottom:68px!important}
+/* AI agents page */
+#main .a-top h1{font-size:clamp(1.9rem,9vw,2.7rem)}#main .ag h2{font-size:clamp(1.4rem,6.6vw,1.9rem)}#main .ag .lead{font-size:15px}#main .a-scene{max-width:350px}#main .a-t{font-size:12.5px}
+#main .a-prob,#main .a-duo,#main .a-how,#main .a-use{padding:48px 0}#main .a-ps h3{font-size:15.5px}#main .a-ps p{font-size:14px}#main .a-st b{font-size:17px}#main .a-st small{font-size:14px}#main .a-ds div{font-size:15.5px}#main .a-ds small{font-size:13px}#main .a-us b{font-size:1.45rem}#main .a-us span{font-size:14.5px}
+}
