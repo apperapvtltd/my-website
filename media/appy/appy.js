@@ -146,19 +146,19 @@
   }
   // one round is about eight seconds: sleep 1.1, wake and walk out 2.5, say hi 2, walk back and lie down 2.5
   async function life() {
-    for (let straight = false; ;) {
+    for (let straight = false, bye = 0; ;) {
       if (!straight) {
         zz.style.opacity = 1; const nap = await play('sleep'); zz.style.opacity = 0;
         const up = nap === 'end' ? await play('rise') : nap;
         if (up === 'blocked') return standing();
       }
       do {                                                                     // a press on the speaker brings him straight here, any time
-        const loud = asked; asked = false; placeUI(); bub.classList.add('on');
+        const loud = asked; asked = false; clearTimeout(bye); placeUI(); bub.classList.add('on');
         if (await play('hi', { began: v => { cv.style.opacity = 1; speak(v, loud); } }) === 'blocked') return standing();
         spk.classList.remove('say');
       } while (asked);
       if (sound && (said >= ALOUD || ac.state !== 'running')) spk.classList.add('on');
-      setTimeout(() => asked || bub.classList.remove('on'), 450);
+      bye = setTimeout(() => asked || bub.classList.remove('on'), 450);
       if (await play('back') === 'blocked') return standing();
       straight = asked;
     }
