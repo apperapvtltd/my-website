@@ -1,7 +1,8 @@
 /* Appy lives on the word "Startups." in the home page heading.
    He sleeps behind it, wakes, hops up, walks out, says hi, walks back and sleeps again, on his own, for as long as the page is open.
    Browsers keep a page silent until the visitor has clicked, tapped or pressed a key once anywhere on it. From then on he speaks the first two times, and after that
-   only when the visitor presses the small speaker beside him. The voice needs appy-voice.mp3 and data-voice="on" on the script tag. */
+   only when the visitor presses the small speaker beside him. The voice needs appy-voice.mp3 and data-voice="on" on the script tag.
+   Voice made with Pocket TTS by Kyutai (CC BY 4.0) from a Kokoro voice (Apache 2.0), then edited. */
 (() => {
   const here = document.currentScript.src.replace(/[^/?]*(\?.*)?$/, ''), VOICE = document.currentScript.dataset.voice === 'on', ALOUD = 2;
   const line = document.querySelector('.hero-headline .hl-emerald');
@@ -78,7 +79,7 @@
   const paint = v => { if (v.readyState < 2) return; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
 
   const clips = {};
-  const clip = (name, loop) => clips[name] || (clips[name] = Object.assign(document.createElement('video'), { src: here + 'appy-' + name + '.mp4?v=2', muted: true, playsInline: true, loop: !!loop, preload: 'auto' }));
+  const clip = (name, loop) => clips[name] || (clips[name] = Object.assign(document.createElement('video'), { src: here + 'appy-' + name + '.mp4?v=3', muted: true, playsInline: true, loop: !!loop, preload: 'auto' }));
   let cur = null, run = 0, awake = true;
   const pause = ms => new Promise(r => setTimeout(r, ms));
   // plays a clip once (or round and round); gives 'end', 'cut' if something else took over, 'blocked' if the browser refused
@@ -122,7 +123,7 @@
   async function voiceSetup() {
     if (!Ctx || !VOICE) return;
     ac = new Ctx();                                                            // already running where the browser allows sound at once
-    const got = await fetch(here + 'appy-voice.mp3?v=2'); if (!got.ok) return;
+    const got = await fetch(here + 'appy-voice.mp3?v=3'); if (!got.ok) return;
     const raw = await got.arrayBuffer();
     ac.decodeAudioData(raw, b => sound = b, () => { });
     const evs = ['click', 'touchend', 'keydown'];
