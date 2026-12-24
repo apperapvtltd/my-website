@@ -86,14 +86,21 @@
     const me = ++run, v = clip(name, loop), old = cur;
     v.currentTime = 0; cur = v;
     return new Promise(async done => {
-      try { await v.play(); } catch { if (me === run && awake) return done('blocked'); }
+      for (; ;) {                                                              // a browser may interrupt a clip for a moment (another window on top, power saving): try again
+        try { await v.play(); break; } catch (e) {
+          if (me !== run) return done('cut');
+          if (awake && (e.name === 'NotAllowedError' || e.name === 'NotSupportedError')) return done('blocked');
+          await pause(300); if (me !== run) return done('cut');
+        }
+      }
       if (old && old !== v) old.pause();
       if (me === run && began) began(v);
-      let last = -1;
+      let last = -1, nudged = 0;
       const step = () => {
         if (me !== run) return done('cut');
         if (v.currentTime !== last && !v.seeking) { last = v.currentTime; paint(v); }
         if (v.ended) { paint(v); return done('end'); }
+        if (v.paused && awake && performance.now() - nudged > 400) { nudged = performance.now(); v.play().catch(() => { }); }   // stopped from outside: carry on
         requestAnimationFrame(step);
       };
       step();
