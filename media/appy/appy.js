@@ -79,7 +79,7 @@
   const paint = v => { if (v.readyState < 2) return; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
 
   const clips = {};
-  const clip = (name, loop) => clips[name] || (clips[name] = Object.assign(document.createElement('video'), { src: here + 'appy-' + name + '.mp4?v=3', muted: true, playsInline: true, loop: !!loop, preload: 'auto' }));
+  const clip = (name, loop) => clips[name] || (clips[name] = Object.assign(document.createElement('video'), { src: here + 'appy-' + name + '.mp4?v=4', muted: true, playsInline: true, loop: !!loop, preload: 'auto' }));
   let cur = null, run = 0, awake = true;
   const pause = ms => new Promise(r => setTimeout(r, ms));
   // plays a clip once (or round and round); gives 'end', 'cut' if something else took over, 'blocked' if the browser refused
@@ -133,7 +133,7 @@
     }, () => { });
     evs.forEach(n => addEventListener(n, wake, true));
   }
-  // one round is just under ten seconds: sleep 1.6, wake and walk out 3.1, say hi 2.3, walk back and lie down 2.8
+  // one round is about eight seconds: sleep 1.1, wake and walk out 2.5, say hi 2, walk back and lie down 2.5
   async function life() {
     for (let straight = false; ;) {
       if (!straight) {

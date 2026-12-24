@@ -2519,6 +2519,6 @@ function go(i){now=i;B.forEach(function(b,j){b.setAttribute('aria-expanded',j===
 B.forEach(function(b,i){b.addEventListener('click',function(){go(now===i?-1:i)})});s.addEventListener('click',function(){go(-1)});p.addEventListener('click',function(e){if(e.target.closest('a'))go(-1)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&now>=0){var b=B[now];go(-1);b.focus()}});addEventListener('resize',function(){if(innerWidth>900)go(-1)});var F=function(e){return e.target.matches&&e.target.matches('input:not([type=radio]):not([type=checkbox]):not([type=range]),textarea,select')};addEventListener('focusin',function(e){if(F(e))document.body.classList.add('mt-type')});addEventListener('focusout',function(){document.body.classList.remove('mt-type')})})()</script>
 <!-- Appy, the mascot on the word "Startups." To switch his voice off: remove data-voice="on" from this tag -->
-<script src="/media/appy/appy.js?v=4" data-voice="on" defer></script>
+<script src="/media/appy/appy.js?v=5" data-voice="on" defer></script>
 </body>
 </html>
