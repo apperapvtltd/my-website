@@ -78,7 +78,7 @@
   const paint = v => { if (v.readyState < 2) return; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
 
   const clips = {};
-  const clip = (name, loop) => clips[name] || (clips[name] = Object.assign(document.createElement('video'), { src: here + 'appy-' + name + '.mp4', muted: true, playsInline: true, loop: !!loop, preload: 'auto' }));
+  const clip = (name, loop) => clips[name] || (clips[name] = Object.assign(document.createElement('video'), { src: here + 'appy-' + name + '.mp4?v=2', muted: true, playsInline: true, loop: !!loop, preload: 'auto' }));
   let cur = null, run = 0, awake = true;
   const pause = ms => new Promise(r => setTimeout(r, ms));
   // plays a clip once (or round and round); gives 'end', 'cut' if something else took over, 'blocked' if the browser refused
@@ -115,7 +115,7 @@
   async function voiceSetup() {
     if (!Ctx || !VOICE) return;
     ac = new Ctx();                                                            // already running where the browser allows sound at once
-    const got = await fetch(here + 'appy-voice.mp3'); if (!got.ok) return;
+    const got = await fetch(here + 'appy-voice.mp3?v=2'); if (!got.ok) return;
     const raw = await got.arrayBuffer();
     ac.decodeAudioData(raw, b => sound = b, () => { });
     const evs = ['click', 'touchend', 'keydown'];
